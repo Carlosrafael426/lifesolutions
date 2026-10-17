@@ -1,73 +1,55 @@
-# Shinra — site institucional
+# LifeSolutions — site institucional
 
-Site institucional da **Shinra**, um estúdio enxuto de desenvolvimento web:
-sites, landing pages e sistemas web sob medida, feitos por quem programa.
+Site da **LifeSolutions**, empresa de desenvolvimento de software: sistemas personalizados,
+plataformas SaaS, sites e landing pages, automações, aplicativos e hospedagem.
 
-Este repositório é apenas o site (front-end estático). Não há back-end aqui.
-
-<!-- Preview: adicionar um print da home em docs/preview.png e referenciar aqui
-![Shinra](docs/preview.png)
--->
+Página única, só front-end (não há back-end aqui). O visual segue o layout aprovado
+(tema escuro, ciano, metais cromados).
 
 ## Stack
 
 - [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vitejs.dev/) como build tool e dev server
-- [Tailwind CSS v4](https://tailwindcss.com/) para estilo
-- [three.js](https://threejs.org/) via [@react-three/fiber](https://r3f.docs.pmnd.rs/) — campo de pontos animado no Hero (carregado sob demanda / code-split)
-- [Lucide React](https://lucide.dev/) para ícones e [canvas-confetti](https://www.npmjs.com/package/canvas-confetti) para microinterações
-- Tipografia: Plus Jakarta Sans, Space Grotesk e JetBrains Mono (Google Fonts)
+- [Vite](https://vitejs.dev/) (build e servidor de desenvolvimento)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- [Lucide React](https://lucide.dev/) para ícones (Instagram, LinkedIn, GitHub e WhatsApp são SVGs próprios em `src/components/SocialIcons.tsx`)
+- Fonte: [Sora](https://fonts.google.com/specimen/Sora) (Google Fonts)
 
 ## Seções
 
-- **Hero** — proposta em uma frase, CTA e três princípios; fundo em three.js
-- **Serviços** — sites e landing pages, sistemas web sob medida, manutenção e evolução, IA e automações (lista interativa)
-- **Processo** — conversa e proposta · desenvolvimento com acompanhamento · testes e publicação
-- **Projetos** — projetos reais entregues, marcados como "cliente real" ou "projeto próprio"
-- **Estimador de escopo** — monta o projeto e mostra uma estimativa inicial de prazo e complexidade (não é orçamento fechado)
-- **FAQ** — preço, prazo, pagamento, propriedade do código, pós-entrega
-- **Contato** — formulário compacto + canais diretos
+Início (hero + barra de diferenciais) · Soluções · Projetos em destaque (carrossel) · Sobre · Contato · Rodapé.
 
-Animações: revelação em scroll (`Reveal`, IntersectionObserver + CSS), acordeão
-do FAQ e o campo de pontos em three.js. Tudo respeita `prefers-reduced-motion`.
+## Onde mexer
 
-> Os dados de conteúdo ficam concentrados em [`src/data/content.ts`](src/data/content.ts).
-> Os prints dos projetos vão em [`public/cases/`](public/cases/) — ver o README de lá.
-> Os contatos (e-mail, WhatsApp) estão como **placeholder** até a estruturação da empresa.
+| O quê | Onde |
+| --- | --- |
+| Todos os textos, serviços, projetos e números | [`src/data/content.ts`](src/data/content.ts) |
+| **Contatos (e-mail, telefone, WhatsApp, redes)** | objeto `CONTACT` em `src/data/content.ts` — hoje são **placeholders do layout** |
+| Cores e estilos compartilhados | `:root` em [`src/index.css`](src/index.css) |
+| Imagens | [`src/assets/img/`](src/assets/img/) |
+
+As imagens (rosto, metais, foto do escritório, logo e telas dos projetos) foram recortadas
+do próprio layout, que tem só 1024px de largura. Para ficarem nítidas em telas grandes,
+basta substituir os arquivos por versões em alta resolução **com o mesmo nome**.
+
+O formulário de contato não envia nada para servidor: ele abre o WhatsApp com a mensagem
+pronta, no número de `CONTACT.whatsapp`.
 
 ## Rodar localmente
 
 ```bash
 npm install
-npm run dev      # servidor de desenvolvimento em http://localhost:3030
-```
-
-Outros scripts:
-
-```bash
+npm run dev      # http://localhost:3030
 npm run build    # build de produção em dist/
-npm run preview  # serve o build de produção localmente
-npm run lint     # ESLint
+npm run preview  # serve o build localmente
+npm run lint     # oxlint
 ```
 
 ## Deploy
 
-`vite.config.ts` usa `base: './'` (caminhos relativos), então o build funciona
-em qualquer host — Vercel, Netlify, domínio próprio **e GitHub Pages em subpasta**
-(`usuario.github.io/repo/`) — sem configuração por projeto.
-
-### GitHub Pages (automático)
-
-O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) faz
-`build` e publica a cada push em `main`/`conteudo-real`. Basta habilitar uma vez:
-
-**Settings → Pages → Build and deployment → Source: `GitHub Actions`.**
-
-Não é mais preciso subir a pasta `dist/` manualmente.
-
-> O 404 clássico do Vite no Pages vem de assets em caminho absoluto (`/assets/...`).
-> Com `base: './'` eles passam a ser `./assets/...` e resolvem certo na subpasta.
+`vite.config.ts` usa `base: './'` (caminhos relativos), então o build funciona em qualquer
+host, inclusive GitHub Pages em subpasta. O workflow
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publica no GitHub Pages a cada push.
 
 ---
 
-© Shinra
+© LifeSolutions

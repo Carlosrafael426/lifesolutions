@@ -1,65 +1,88 @@
 import React from 'react';
-import { HERO } from '../data/content';
-import { HeroCore } from './HeroCore';
+import { CirclePlay } from 'lucide-react';
+import { FEATURES, HERO } from '../data/content';
 import { Button } from './Button';
+import { Kicker } from './Kicker';
+import heroFace from '../assets/img/hero-face.jpg';
+import swirlLeft from '../assets/img/swirl-hero-left.jpg';
 
-interface HeroProps {
-  onOpenModal: () => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ onOpenModal }) => {
+export const Hero: React.FC = () => {
   return (
-    <section id="inicio" className="relative overflow-hidden bg-canvas pt-28 pb-20 lg:pt-36 lg:pb-28">
-      <div className="pointer-events-none absolute inset-0 bg-grid-light [mask-image:radial-gradient(80%_60%_at_50%_20%,black,transparent)]" />
-      <div className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-brand/10 blur-[120px]" />
+    <section id="inicio" className="relative overflow-hidden bg-bg-deep pt-20 lg:pt-24">
+      {/* metal no canto superior esquerdo */}
+      <img
+        src={swirlLeft}
+        alt=""
+        className="blend-screen absolute left-0 top-24 hidden w-[79px] lg:block"
+        style={{ maskImage: 'radial-gradient(90% 80% at 0% 30%, #000 45%, transparent 100%)' }}
+      />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-        <div className="lg:col-span-6">
-          <h1 className="font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
-            {HERO.words.map((w, i) => (
-              <span
-                key={w}
-                className={`block ${i === HERO.highlightIndex ? 'text-brand-2 text-brand-glow' : ''}`}
-              >
-                {w}
+      {/* rosto: no desktop fica à direita, encostado na borda da tela e passando por trás do menu */}
+      <img
+        src={heroFace}
+        alt=""
+        className="hero-face-mask pointer-events-none absolute top-0 hidden select-none lg:block"
+        style={{ left: 'calc(50% - 11.5vw)', width: 'min(886px, 61.5vw)' }}
+      />
+
+      <div className="container-ls relative">
+        {/* texto vertical da direita */}
+        <div className="absolute right-6 top-[161px] hidden min-[1360px]:block" aria-hidden="true">
+          {HERO.side.map((line) => (
+            <p key={line} className="text-[10.5px] font-normal uppercase leading-[23px] tracking-[0.25em] text-[#dfe7ea]">
+              {line}
+            </p>
+          ))}
+          <span className="mt-3 block h-[2px] w-10 bg-cyan" />
+        </div>
+
+        <div className="relative max-w-[520px] pt-14 lg:pt-[80px]">
+          <Kicker>{HERO.kicker}</Kicker>
+          <h1 className="mt-2.5 text-[38px] font-medium leading-[1.02] tracking-[0.005em] sm:text-[46px]">
+            {HERO.title.map((line) => (
+              <span key={line} className="block">
+                {line}
               </span>
             ))}
+            <span className="block font-bold text-cyan">{HERO.highlight}</span>
           </h1>
+          <p className="mt-4 max-w-[480px] text-[15px] leading-[22.5px] text-text/90">{HERO.lead}</p>
 
-          <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-muted">{HERO.lead}</p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="#solucoes" variant="primary">
-              Conheça nossas soluções
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <Button href="#contato" className="h-[46px] w-[221px] px-0">
+              Solicite um orçamento
             </Button>
-            <Button onClick={onOpenModal} variant="secondary">
-              Quero transformar meu negócio
-            </Button>
-          </div>
-
-          <div className="mt-12 border-t border-line pt-6">
-            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted">
-              {HERO.trioLabel}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-x-10 gap-y-4">
-              {HERO.trio.map(({ icon: Icon, label, sub }) => (
-                <div key={label} className="flex items-center gap-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-silver text-ink">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="leading-tight">
-                    <span className="block text-[12px] font-bold tracking-wide text-ink">{label}</span>
-                    <span className="block text-[11px] text-muted">{sub}</span>
-                  </span>
-                </div>
-              ))}
-            </div>
+            <a
+              href="#sobre"
+              className="inline-flex items-center gap-3 text-[13px] font-medium text-cyan transition-opacity hover:opacity-80"
+            >
+              <CirclePlay className="h-[26px] w-[26px]" strokeWidth={1.4} />
+              Conheça a LifeSolutions
+            </a>
           </div>
         </div>
 
-        <div className="lg:col-span-6">
-          <HeroCore />
-        </div>
+        {/* rosto no celular/tablet: abaixo do texto (sem a faixa do menu que vem no topo da imagem) */}
+        <img
+          src={heroFace}
+          alt=""
+          className="hero-face-mask mt-8 aspect-[630/324] w-[118%] max-w-none -translate-x-[9%] object-cover object-bottom lg:hidden"
+        />
+
+        {/* barra de recursos */}
+        <ul className="relative mt-4 grid grid-cols-2 gap-y-6 rounded-2xl border border-line-strong bg-[#001017]/70 px-4 py-6 shadow-[0_0_24px_-10px_rgba(89,159,174,0.55),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-sm sm:px-6 lg:mt-[55px] lg:mr-[9px] lg:h-24 lg:grid-cols-[303fr_329fr_315fr_339fr] lg:gap-y-0 lg:px-0 lg:py-0">
+          {FEATURES.map(({ icon: Icon, lines }, i) => (
+            <li key={lines[0]} className="relative flex items-center gap-4 lg:justify-center lg:gap-[26px]">
+              {i > 0 && <span className="absolute left-0 top-1/2 hidden h-9 w-px -translate-y-1/2 bg-[#304447] lg:block" />}
+              <Icon className="icon-glow h-8 w-8 shrink-0 text-cyan lg:h-10 lg:w-10" strokeWidth={1.4} />
+              <span className="text-[12.5px] leading-5 text-text lg:text-[13px]">
+                {lines[0]}
+                <br />
+                {lines[1]}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

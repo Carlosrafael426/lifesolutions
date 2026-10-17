@@ -1,43 +1,45 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { SOLUTIONS } from '../data/content';
+import { SOLUTIONS, SOLUTIONS_INTRO } from '../data/content';
+import { Button } from './Button';
+import { Kicker } from './Kicker';
 import { Reveal } from './Reveal';
+import swirlSolutions from '../assets/img/swirl-solutions.jpg';
 
-interface SolutionsProps {
-  onSelect: (name: string) => void;
-}
-
-export const Solutions: React.FC<SolutionsProps> = ({ onSelect }) => {
+export const Solutions: React.FC = () => {
+  const s = SOLUTIONS_INTRO;
   return (
-    <section id="solucoes" className="relative border-y border-line bg-mist py-20 sm:py-24">
-      <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-60" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-brand-2">Nossas soluções</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
-            Soluções completas para transformar seu negócio
+    <section id="solucoes" className="relative overflow-hidden bg-bg pt-16 pb-24 lg:pt-[62px] lg:pb-[30px]">
+      <img src={swirlSolutions} alt="" className="blend-screen absolute bottom-0 left-0 w-[340px] sm:w-[509px]" />
+
+      <div className="container-ls relative grid grid-cols-1 items-start gap-12 lg:grid-cols-[455px_1fr] lg:gap-[49px]">
+        <Reveal className="lg:pt-6">
+          <Kicker>{s.kicker}</Kicker>
+          <h2 className="mt-2.5 text-[28px] font-semibold leading-[1.22] sm:text-[30px]">
+            {s.title}
+            <br />
+            {s.titleLead} <span className="text-cyan">{s.highlight}</span>
           </h2>
+          <p className="mt-3.5 max-w-[446px] text-[14px] leading-[22px] text-text/90">{s.text}</p>
+          <div className="mt-[26px]">
+            <Button href="#contato" variant="outline" className="w-[221px]">
+              Ver todos os serviços
+            </Button>
+          </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SOLUTIONS.map(({ id, title, desc, icon: Icon }, i) => (
-            <Reveal key={id} delay={i * 60}>
-              <button
-                onClick={() => onSelect(title)}
-                className="group h-full w-full rounded-[var(--radius-card)] border border-line bg-surface p-6 text-left shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:border-brand/40 hover:shadow-[var(--shadow-lift)]"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-silver text-brand-2 transition-colors group-hover:bg-brand-2 group-hover:text-white">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-muted transition-colors group-hover:text-brand-2" />
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-[18px] sm:grid-cols-2 xl:grid-cols-3">
+          {SOLUTIONS.map(({ title, desc, icon: Icon }, i) => (
+            <li key={title}>
+              <Reveal delay={i * 60} className="h-full">
+                <div className="glass-card h-full min-h-[166px] rounded-[14px] px-6 pt-4 pb-5 transition-colors hover:border-cyan/30">
+                  <Icon className="icon-glow h-10 w-10 text-cyan" strokeWidth={1.3} />
+                  <h3 className="mt-3 text-[14px] font-medium text-text">{title}</h3>
+                  <p className="mt-2 text-[12px] font-light leading-[18px] text-text-2">{desc}</p>
                 </div>
-                <h3 className="mt-5 font-display text-base font-bold text-ink">{title}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{desc}</p>
-              </button>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

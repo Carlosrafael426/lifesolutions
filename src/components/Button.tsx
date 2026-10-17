@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
-type Variant = 'primary' | 'secondary';
+type Variant = 'primary' | 'outline';
 
 interface BaseProps {
   variant?: Variant;
@@ -9,17 +9,16 @@ interface BaseProps {
   className?: string;
   children: React.ReactNode;
 }
-type AsLink = BaseProps & { href: string; onClick?: never };
-type AsButton = BaseProps & { onClick: () => void; href?: never };
+type AsLink = BaseProps & { href: string; external?: boolean; onClick?: never; type?: never };
+type AsButton = BaseProps & { onClick?: () => void; type?: 'button' | 'submit'; href?: never; external?: never };
 type Props = AsLink | AsButton;
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[12px] font-bold uppercase tracking-wider transition-all cursor-pointer';
+  'inline-flex h-11 items-center justify-center gap-2.5 rounded-full px-7 text-[12px] tracking-[0.01em] transition-all duration-200 cursor-pointer whitespace-nowrap';
 
 const styles: Record<Variant, string> = {
-  primary:
-    'bg-brand-2 text-white shadow-[0_12px_30px_-12px_rgba(0,187,212,0.55)] hover:brightness-110 hover:-translate-y-0.5',
-  secondary: 'bg-silver text-ink border border-line hover:brightness-95 dark:hover:brightness-125',
+  primary: 'btn-gradient font-semibold',
+  outline: 'btn-outline font-medium',
 };
 
 export const Button: React.FC<Props> = ({
@@ -33,19 +32,24 @@ export const Button: React.FC<Props> = ({
   const inner = (
     <>
       <span>{children}</span>
-      {arrow && <ArrowRight className="h-4 w-4" />}
+      {arrow && <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} />}
     </>
   );
 
   if ('href' in rest && rest.href) {
     return (
-      <a href={rest.href} className={cls}>
+      <a
+        href={rest.href}
+        className={cls}
+        {...(rest.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+      >
         {inner}
       </a>
     );
   }
+  const { onClick, type = 'button' } = rest as AsButton;
   return (
-    <button type="button" onClick={(rest as AsButton).onClick} className={cls}>
+    <button type={type} onClick={onClick} className={cls}>
       {inner}
     </button>
   );

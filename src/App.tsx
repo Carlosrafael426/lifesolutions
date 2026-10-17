@@ -1,55 +1,23 @@
-import { useState } from 'react';
-import { MessageSquare } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { DigitalCore } from './components/DigitalCore';
-import { About } from './components/About';
-import { ProblemSection } from './components/ProblemSection';
 import { Solutions } from './components/Solutions';
-import { ImpactSection } from './components/ImpactSection';
-import { Results } from './components/Results';
-import { FinalCTA } from './components/FinalCTA';
+import { Projects } from './components/Projects';
+import { About } from './components/About';
+import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { ContactModal } from './components/ContactModal';
 
 export function App() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [service, setService] = useState('Websites & Landing Pages');
-
-  const openModal = (name?: string) => {
-    if (name) setService(name);
-    setModalOpen(true);
-  };
-
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-canvas text-ink">
-      <Navbar onOpenModal={() => openModal()} />
-
+    <div className="relative min-h-screen overflow-x-hidden bg-bg text-text">
+      <Navbar />
       <main>
-        <Hero onOpenModal={() => openModal()} />
-        <DigitalCore />
+        <Hero />
+        <Solutions />
+        <Projects />
         <About />
-        <ProblemSection />
-        <Solutions onSelect={(name) => openModal(name)} />
-        <ImpactSection onOpenModal={() => openModal()} />
-        <Results />
-        <FinalCTA onOpenModal={() => openModal()} />
+        <Contact />
       </main>
-
       <Footer />
-
-      <ContactModal isOpen={modalOpen} onClose={() => setModalOpen(false)} initialService={service} />
-
-      <a
-        href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto."
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Falar pelo WhatsApp"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-full bg-brand-2 px-4 py-3 text-xs font-bold text-white shadow-[var(--shadow-lift)] transition-transform hover:scale-105"
-      >
-        <MessageSquare className="h-4 w-4 fill-white" />
-        <span className="hidden sm:inline">WhatsApp</span>
-      </a>
     </div>
   );
 }

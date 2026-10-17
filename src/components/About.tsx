@@ -1,28 +1,59 @@
 import React from 'react';
-import { Check } from 'lucide-react';
 import { ABOUT } from '../data/content';
+import { Button } from './Button';
+import { Kicker } from './Kicker';
 import { Reveal } from './Reveal';
+import officePhoto from '../assets/img/about-office.jpg';
+import ring from '../assets/img/ring-about.jpg';
 
 export const About: React.FC = () => {
   return (
-    <section id="sobre" className="relative bg-canvas py-20 sm:py-24">
-      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <Reveal>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-brand-2">{ABOUT.kicker}</p>
-          <h2 className="mx-auto mt-3 max-w-2xl font-display text-2xl font-bold text-ink sm:text-3xl">
-            {ABOUT.title}
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{ABOUT.text}</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-2.5">
-            {ABOUT.chips.map((c) => (
-              <span
-                key={c}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-silver px-3.5 py-1.5 text-[12px] font-medium text-ink"
+    <section id="sobre" className="relative overflow-hidden bg-bg lg:min-h-[349px]">
+      {/* foto do escritório: no desktop ocupa a esquerda até a borda */}
+      <img
+        src={officePhoto}
+        alt="Escritório da LifeSolutions com monitores e as palavras Ideias, Código, Soluções e Life Solutions na parede"
+        className="fade-bottom aspect-[440/247] w-full object-cover lg:fade-right lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:h-full lg:w-[42.6%]"
+      />
+      {/* abaixo de 1440px o anel desliza para fora da tela, para não cobrir o texto */}
+      <img
+        src={ring}
+        alt=""
+        className="blend-screen absolute top-0 hidden h-full lg:block"
+        style={{ right: 'min(0px, calc((100vw - 1440px) / 2))' }}
+      />
+
+      <div className="container-ls relative">
+        <Reveal className="pt-6 pb-16 lg:ml-[44.2%] lg:max-w-[450px] lg:pt-[33px] lg:pb-[25px]">
+          <Kicker>{ABOUT.kicker}</Kicker>
+          <h2 className="mt-2 text-[25px] font-semibold leading-tight">{ABOUT.title}</h2>
+          {ABOUT.paragraphs.map((p, i) => (
+            <p key={i} className={`${i === 0 ? 'mt-2.5' : 'mt-3'} text-[12.5px] leading-[18.5px] text-text/90`}>
+              {p}
+            </p>
+          ))}
+
+          <ul className="mt-[26px] grid grid-cols-3 gap-3 sm:flex sm:w-max sm:gap-0">
+            {ABOUT.stats.map(({ icon: Icon, value, label }, i) => (
+              <li
+                key={label}
+                className={`flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-2.5 ${
+                  i > 0 ? 'sm:ml-4 sm:border-l sm:border-white/10 sm:pl-4' : ''
+                }`}
               >
-                <Check className="h-3.5 w-3.5 text-brand-2" />
-                {c}
-              </span>
+                <Icon className="icon-glow h-[22px] w-[22px] text-cyan" strokeWidth={1.5} />
+                <span className="leading-tight">
+                  <span className="block text-[13px] font-semibold text-text">{value}</span>
+                  <span className="block text-[10px] text-text-2/85">{label}</span>
+                </span>
+              </li>
             ))}
+          </ul>
+
+          <div className="mt-[22px]">
+            <Button href="#contato" variant="outline" className="h-[38px] w-[188px] px-5">
+              Saiba mais sobre nós
+            </Button>
           </div>
         </Reveal>
       </div>
