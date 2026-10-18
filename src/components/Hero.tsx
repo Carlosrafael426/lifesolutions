@@ -1,12 +1,27 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { CirclePlay } from 'lucide-react';
 import { FEATURES, HERO } from '../data/content';
 import { Button } from './Button';
+import { HeroVisual } from './HeroVisual';
 import { Kicker } from './Kicker';
 import heroFace from '../assets/img/hero-face.jpg';
 import swirlLeft from '../assets/img/swirl-hero-left.jpg';
 
+/** true a partir de 1024px: o rosto vai para a direita; abaixo disso fica embaixo do texto. */
+function useIsDesktop() {
+  const query = '(min-width: 1024px)';
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = () => setMatch(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  return match;
+}
+
 export const Hero: React.FC = () => {
+  const isDesktop = useIsDesktop();
   return (
     <section id="inicio" className="relative overflow-hidden bg-bg-deep pt-20 lg:pt-24">
       {/* metal no canto superior esquerdo */}
@@ -17,13 +32,14 @@ export const Hero: React.FC = () => {
         style={{ maskImage: 'radial-gradient(90% 80% at 0% 30%, #000 45%, transparent 100%)' }}
       />
 
-      {/* rosto: no desktop fica à direita, encostado na borda da tela e passando por trás do menu */}
-      <img
-        src={heroFace}
-        alt=""
-        className="hero-face-mask pointer-events-none absolute top-0 hidden select-none lg:block"
-        style={{ left: 'calc(50% - 11.5vw)', width: 'min(886px, 61.5vw)' }}
-      />
+      {/* rosto animado: no desktop fica à direita, encostado na borda da tela e passando por trás do menu */}
+      {isDesktop && (
+        <HeroVisual
+          src={heroFace}
+          className="hero-face-mask pointer-events-none absolute top-0 block aspect-[1260/792] select-none"
+          style={{ left: 'calc(50% - 11.5vw)', width: 'min(886px, 61.5vw)' }}
+        />
+      )}
 
       <div className="container-ls relative">
         {/* texto vertical da direita */}
@@ -63,11 +79,13 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* rosto no celular/tablet: abaixo do texto (sem a faixa do menu que vem no topo da imagem) */}
-        <img
-          src={heroFace}
-          alt=""
-          className="hero-face-mask mt-8 aspect-[630/324] w-[118%] max-w-none -translate-x-[9%] object-cover object-bottom lg:hidden"
-        />
+        {!isDesktop && (
+          <HeroVisual
+            src={heroFace}
+            cropTop={72 / 396}
+            className="hero-face-mask mt-8 block aspect-[630/324] w-[118%] max-w-none -translate-x-[9%]"
+          />
+        )}
 
         {/* barra de recursos */}
         <ul className="relative mt-4 grid grid-cols-2 gap-y-6 rounded-2xl border border-line-strong bg-[#001017]/70 px-4 py-6 shadow-[0_0_24px_-10px_rgba(89,159,174,0.55),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-sm sm:px-6 lg:mt-[55px] lg:mr-[9px] lg:h-24 lg:grid-cols-[303fr_329fr_315fr_339fr] lg:gap-y-0 lg:px-0 lg:py-0">
