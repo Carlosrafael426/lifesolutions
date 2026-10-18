@@ -1,16 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /* Rosto do hero em 3D: um mapa de profundidade (gerado com o modelo Depth Anything a partir da
- * própria imagem) vira o relevo de uma malha. A cabeça gira devagar em torno do próprio centro,
- * acompanha o mouse e o brilho do cromado muda conforme ela vira. O fundo fica parado.
+ * própria imagem, ver scripts/gerar-profundidade.mjs) vira o relevo de uma malha. Para o giro, o
+ * relevo é bem suavizado (uma "cúpula"), então a cabeça gira inteira, como um objeto rígido, sem
+ * ondular os detalhes do rosto. Ela gira devagar em torno do próprio centro, acompanha o mouse e o
+ * brilho do cromado muda conforme vira; as bordas da imagem ficam paradas.
  * Sem WebGL ou com "reduzir movimento", mostra a imagem parada. */
 
 const VERT = `
 attribute vec2 aUv;
-attribute float aDepth;  // profundidade (0 = longe, 1 = perto), levemente desfocada
-attribute float aSmooth; // a mesma, bem desfocada: decide o que gira, com transição larga
+attribute float aDepth; // profundidade bem suavizada (0 = longe, 1 = perto): a cabeça vira uma
+                        // "cúpula" lisa e gira inteira, sem ondular os detalhes do rosto
 uniform mediump mat3 uRot; // mesma precisão do shader de pixels (senão o link falha)
 uniform vec3 uPivot;
+uniform vec2 uHead;  // centro da elipse que gira (uv da imagem)
+uniform vec2 uHeadR; // raios da elipse
 uniform float uAspect;
 uniform float uTop;
 uniform float uRef;
@@ -22,26 +26,26 @@ void main() {
   // posição do ponto na imagem original (unidades em que a altura vale 2)
   vec2 q = vec2((aUv.x * 2.0 - 1.0) * uAspect, 1.0 - (aUv.y - uTop) / (1.0 - uTop) * 2.0);
 
-  // relevo da cabeça: o fundo perto do contorno gira "colado" à cabeça (nunca atrás dela),
-  // senão ele vai para o lado oposto ao rosto e o perfil rasga
+  // relevo: o fundo gira "colado" à cabeça (nunca atrás dela), senão ele vai para o lado oposto
   float z = (max(aDepth, 0.76) - uRef) * uStrength;
   // compensa a perspectiva: parado, cada ponto cai exatamente onde está na imagem original
   vec3 p = vec3(q * (uDist - z) / uDist, z);
   vec3 r = uRot * (p - uPivot) + uPivot;
   vec2 turned = r.xy * uDist / (uDist - r.z);
 
-  // só a cabeça (e os metais presos a ela) gira; o fundo fica parado.
-  // A mistura é feita na tela, sem distorção de perspectiva.
-  float w = smoothstep(0.3, 0.62, aSmooth);
-  // perto das bordas da imagem o movimento some, para os metais não descolarem da borda
+  // o que gira: uma elipse grande em volta da cabeça. A acomodação entre a parte que gira e a
+  // parada fica longe do rosto, sobre o fundo escuro, onde não aparece.
+  float w = 1.0 - smoothstep(0.55, 1.0, length((aUv - uHead) / uHeadR));
+  // nas bordas da imagem o movimento some, para os metais não descolarem da borda
   vec2 e = vec2(aUv.x, (aUv.y - uTop) / (1.0 - uTop));
   w *= smoothstep(0.0, 0.14, e.x) * smoothstep(1.0, 0.86, e.x) * smoothstep(0.0, 0.1, e.y) * smoothstep(1.0, 0.88, e.y);
+
+  // a mistura é feita na tela, sem distorção de perspectiva
   vec2 screen = mix(q, turned, w);
-  float depthOrder = mix((aDepth - uRef) * uStrength, r.z, w);
 
   vUv = aUv;
   vW = w;
-  gl_Position = vec4(screen.x / uAspect, screen.y, -depthOrder * 0.1, 1.0);
+  gl_Position = vec4(screen.x / uAspect, screen.y, -r.z * w * 0.1, 1.0);
 }`;
 
 const FRAG = `
@@ -100,9 +104,10 @@ const PITCH = 3.5;
 const ROLL = 1.2;
 const MOUSE_YAW = 6;
 const MOUSE_PITCH = 3;
-const STRENGTH = 1.9;
-const DIST = 4;
+const STRENGTH = 1.7;
+const DIST = 6; // distância da câmera: quanto maior, menos o rosto "incha" ao virar para a frente
 const PIVOT = { u: 0.42, v: 0.45 }; // centro da cabeça na imagem
+const HEAD = { u: 0.4, v: 0.5, ru: 0.36, rv: 0.62 }; // elipse que gira (cabeça + fundo escuro em volta)
 const GRID = 220; // colunas da malha
 const OVERSCAN = 0.04; // a malha passa um pouco da borda para o giro não mostrar vazio
 
@@ -233,8 +238,8 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ src, depthSrc, className
         const rgba = ctx.getImageData(0, 0, W, H).data;
         const sharpMap = new Float32Array(W * H);
         for (let i = 0; i < W * H; i++) sharpMap[i] = rgba[i * 4] / 255;
-        const shapeMap = blur(sharpMap, W, H, 3);
-        const smoothMap = blur(sharpMap, W, H, 14);
+        // cúpula lisa para o giro (os detalhes finos fariam o rosto ondular)
+        const shapeMap = blur(sharpMap, W, H, 9);
         const sampler = (map: Float32Array) => (x: number, y: number) => {
           const fx = Math.min(Math.max(x, 0), 1) * (W - 1);
           const fy = Math.min(Math.max(y, 0), 1) * (H - 1);
@@ -245,14 +250,12 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ src, depthSrc, className
           return (p(x0, y0) * (1 - tx) + p(x1, y0) * tx) * (1 - ty) + (p(x0, y1) * (1 - tx) + p(x1, y1) * tx) * ty;
         };
         const depthAt = sampler(shapeMap);
-        const smoothAt = sampler(smoothMap);
 
         const aspect = img.naturalWidth / (img.naturalHeight * (1 - cropTop));
         const cols = GRID;
         const rows = Math.round(GRID / aspect);
         const uv = new Float32Array((cols + 1) * (rows + 1) * 2);
         const depth = new Float32Array((cols + 1) * (rows + 1));
-        const smooth = new Float32Array((cols + 1) * (rows + 1));
         for (let r = 0, k = 0; r <= rows; r++) {
           for (let c = 0; c <= cols; c++, k++) {
             const uu = -OVERSCAN + (c / cols) * (1 + 2 * OVERSCAN);
@@ -260,7 +263,6 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ src, depthSrc, className
             uv[k * 2] = uu;
             uv[k * 2 + 1] = vv;
             depth[k] = depthAt(uu, vv);
-            smooth[k] = smoothAt(uu, vv);
           }
         }
         const idx = new Uint16Array(cols * rows * 6);
@@ -283,7 +285,6 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ src, depthSrc, className
         };
         attrib('aUv', uv, 2);
         attrib('aDepth', depth, 1);
-        attrib('aSmooth', smooth, 1);
         const ibuf = gl.createBuffer()!;
         buffers.push(ibuf);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf);
@@ -312,6 +313,8 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ src, depthSrc, className
         gl.uniform1f(u('uRef'), ref);
         gl.uniform1f(u('uStrength'), STRENGTH);
         gl.uniform1f(u('uDist'), DIST);
+        gl.uniform2f(u('uHead'), HEAD.u, HEAD.v);
+        gl.uniform2f(u('uHeadR'), HEAD.ru, HEAD.rv);
         gl.uniform3f(u('uPivot'), (PIVOT.u * 2 - 1) * aspect, 1 - ((PIVOT.v - cropTop) / (1 - cropTop)) * 2, 0);
         gl.enable(gl.DEPTH_TEST);
         gl.depthFunc(gl.LEQUAL);
