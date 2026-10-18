@@ -27,17 +27,14 @@ Início (hero + barra de diferenciais) · Soluções · Projetos em destaque (ca
 | Cores e estilos compartilhados | `:root` em [`src/index.css`](src/index.css) |
 | Imagens | [`src/assets/img/`](src/assets/img/) |
 
-As imagens (rosto, metais, foto do escritório, logo e telas dos projetos) foram recortadas
+As imagens (metais, foto do escritório, logo e telas dos projetos) foram recortadas
 do próprio layout, que tem só 1024px de largura. Para ficarem nítidas em telas grandes,
 basta substituir os arquivos por versões em alta resolução **com o mesmo nome**.
 
-O rosto do hero é animado em 3D (WebGL, em `src/components/HeroVisual.tsx`) a partir de um mapa
-de profundidade, `hero-face-depth.png`. **Se trocar `hero-face.jpg`, gere o mapa de novo:**
-
-```bash
-npm i --no-save @huggingface/transformers@3 sharp
-node scripts/gerar-profundidade.mjs
-```
+O hero usa um vídeo (`src/assets/video/hero.mp4`, convertido de um GIF): a animação toca uma vez
+ao abrir o site e depois fica num vai-e-volta suave da parte final (ver `src/components/HeroVideo.tsx`;
+o arquivo já termina com esse trecho de trás para frente). A capa (`hero-poster.jpg`) aparece
+enquanto o vídeo carrega e para quem ativou "reduzir movimento".
 
 O formulário de contato não envia nada para servidor: ele abre o WhatsApp com a mensagem
 pronta, no número de `CONTACT.whatsapp`.

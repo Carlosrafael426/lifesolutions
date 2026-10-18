@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { CirclePlay } from 'lucide-react';
 import { FEATURES, HERO } from '../data/content';
 import { Button } from './Button';
-import { HeroVisual } from './HeroVisual';
+import { HeroVideo } from './HeroVideo';
 import { Kicker } from './Kicker';
-import heroFace from '../assets/img/hero-face.jpg';
-import heroDepth from '../assets/img/hero-face-depth.png';
+import heroVideo from '../assets/video/hero.mp4';
+import heroPoster from '../assets/video/hero-poster.jpg';
 import swirlLeft from '../assets/img/swirl-hero-left.jpg';
 
-/** true a partir de 1024px: o rosto vai para a direita; abaixo disso fica embaixo do texto. */
+/** true a partir de 1024px: o vídeo vai para a direita; abaixo disso fica embaixo do texto. */
 function useIsDesktop() {
   const query = '(min-width: 1024px)';
   const [match, setMatch] = useState(() => window.matchMedia(query).matches);
@@ -33,27 +33,18 @@ export const Hero: React.FC = () => {
         style={{ maskImage: 'radial-gradient(90% 80% at 0% 30%, #000 45%, transparent 100%)' }}
       />
 
-      {/* rosto animado: no desktop fica à direita, encostado na borda da tela e passando por trás do menu */}
+      {/* vídeo: no desktop fica à direita, entre o menu e a barra de recursos (a lua é muito clara
+          para ficar atrás do menu). Em 1440px encosta na borda da tela; em telas maiores acompanha o conteúdo. */}
       {isDesktop && (
-        <HeroVisual
-          src={heroFace}
-          depthSrc={heroDepth}
-          className="hero-face-mask pointer-events-none absolute top-0 block aspect-[1260/792] select-none"
-          style={{ left: 'calc(50% - 11.5vw)', width: 'min(886px, 61.5vw)' }}
+        <HeroVideo
+          src={heroVideo}
+          poster={heroPoster}
+          className="hero-video-mask pointer-events-none absolute top-24 block h-[462px] select-none object-cover object-[42%_50%]"
+          style={{ right: 'max(0px, calc((100vw - 1440px) / 2))', width: 'min(821px, 60vw)' }}
         />
       )}
 
       <div className="container-ls relative">
-        {/* texto vertical da direita */}
-        <div className="absolute right-6 top-[161px] hidden min-[1360px]:block" aria-hidden="true">
-          {HERO.side.map((line) => (
-            <p key={line} className="text-[10.5px] font-normal uppercase leading-[23px] tracking-[0.25em] text-[#dfe7ea]">
-              {line}
-            </p>
-          ))}
-          <span className="mt-3 block h-[2px] w-10 bg-cyan" />
-        </div>
-
         <div className="relative max-w-[520px] pt-14 lg:pt-[80px]">
           <Kicker>{HERO.kicker}</Kicker>
           <h1 className="mt-2.5 text-[38px] font-medium leading-[1.02] tracking-[0.005em] sm:text-[46px]">
@@ -80,13 +71,12 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* rosto no celular/tablet: abaixo do texto (sem a faixa do menu que vem no topo da imagem) */}
+        {/* vídeo no celular/tablet: abaixo do texto, de borda a borda */}
         {!isDesktop && (
-          <HeroVisual
-            src={heroFace}
-            depthSrc={heroDepth}
-            cropTop={72 / 396}
-            className="hero-face-mask mt-8 block aspect-[630/324] w-[118%] max-w-none -translate-x-[9%]"
+          <HeroVideo
+            src={heroVideo}
+            poster={heroPoster}
+            className="hero-video-mask-mobile -mx-5 mt-8 block aspect-video w-[calc(100%+2.5rem)] max-w-none object-cover sm:-mx-6 sm:w-[calc(100%+3rem)]"
           />
         )}
 

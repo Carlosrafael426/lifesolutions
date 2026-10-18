@@ -67,7 +67,6 @@ export const HERO = {
   highlight: 'soluções digitais',
   lead:
     'Na LifeSolutions, desenvolvemos sistemas, sites e plataformas que impulsionam o seu negócio. Tecnologia, performance e um time que realmente se importa com o seu resultado.',
-  side: ['Tecnologia', 'que conecta', 'pessoas,', 'negócios e', 'sonhos.'],
 };
 
 export const FEATURES: { icon: LucideIcon; lines: [string, string] }[] = [

@@ -123,26 +123,32 @@
 /* metais recortados do layout: o fundo preto some na mistura */
 .blend-screen { mix-blend-mode: screen; pointer-events: none; user-select: none; }
 
-/* rosto do hero: dissolve as bordas no fundo */
-.hero-face-mask {
+/* vídeo do hero (desktop): dissolve a borda esquerda (texto), a de cima (menu) e a de baixo
+   (barra de recursos); a direita encosta na tela em 1440px e só se dissolve em telas maiores */
+.hero-video-mask {
   -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, #000 16%),
-    linear-gradient(0deg, transparent 0%, #000 5%);
+    linear-gradient(90deg, transparent 0%, #000 18%),
+    linear-gradient(180deg, transparent 0%, #000 16%, #000 90%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(90deg, transparent 0%, #000 16%),
-    linear-gradient(0deg, transparent 0%, #000 5%);
+    linear-gradient(90deg, transparent 0%, #000 18%),
+    linear-gradient(180deg, transparent 0%, #000 16%, #000 90%, transparent 100%);
   mask-composite: intersect;
 }
 @media (min-width: 1500px) {
-  .hero-face-mask {
+  .hero-video-mask {
     -webkit-mask-image:
-      linear-gradient(90deg, transparent 0%, #000 16%, #000 88%, transparent 100%),
-      linear-gradient(0deg, transparent 0%, #000 5%);
+      linear-gradient(90deg, transparent 0%, #000 18%, #000 88%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 16%, #000 90%, transparent 100%);
     mask-image:
-      linear-gradient(90deg, transparent 0%, #000 16%, #000 88%, transparent 100%),
-      linear-gradient(0deg, transparent 0%, #000 5%);
+      linear-gradient(90deg, transparent 0%, #000 18%, #000 88%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 16%, #000 90%, transparent 100%);
   }
+}
+/* vídeo do hero (celular): de borda a borda, dissolve em cima e embaixo */
+.hero-video-mask-mobile {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 86%, transparent 100%);
 }
 
 /* foto do Sobre: dissolve a borda de baixo (celular) ou a direita (desktop) */
