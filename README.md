@@ -31,6 +31,14 @@ As imagens (rosto, metais, foto do escritório, logo e telas dos projetos) foram
 do próprio layout, que tem só 1024px de largura. Para ficarem nítidas em telas grandes,
 basta substituir os arquivos por versões em alta resolução **com o mesmo nome**.
 
+O rosto do hero é animado em 3D (WebGL, em `src/components/HeroVisual.tsx`) a partir de um mapa
+de profundidade, `hero-face-depth.png`. **Se trocar `hero-face.jpg`, gere o mapa de novo:**
+
+```bash
+npm i --no-save @huggingface/transformers@3 sharp
+node scripts/gerar-profundidade.mjs
+```
+
 O formulário de contato não envia nada para servidor: ele abre o WhatsApp com a mensagem
 pronta, no número de `CONTACT.whatsapp`.
 
