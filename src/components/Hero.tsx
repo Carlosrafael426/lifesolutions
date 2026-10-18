@@ -5,6 +5,7 @@ import { Button } from './Button';
 import { HeroVisual } from './HeroVisual';
 import { Kicker } from './Kicker';
 import heroFace from '../assets/img/hero-face.jpg';
+import heroDepth from '../assets/img/hero-face-depth.png';
 import swirlLeft from '../assets/img/swirl-hero-left.jpg';
 
 /** true a partir de 1024px: o rosto vai para a direita; abaixo disso fica embaixo do texto. */
@@ -36,6 +37,7 @@ export const Hero: React.FC = () => {
       {isDesktop && (
         <HeroVisual
           src={heroFace}
+          depthSrc={heroDepth}
           className="hero-face-mask pointer-events-none absolute top-0 block aspect-[1260/792] select-none"
           style={{ left: 'calc(50% - 11.5vw)', width: 'min(886px, 61.5vw)' }}
         />
@@ -82,6 +84,7 @@ export const Hero: React.FC = () => {
         {!isDesktop && (
           <HeroVisual
             src={heroFace}
+            depthSrc={heroDepth}
             cropTop={72 / 396}
             className="hero-face-mask mt-8 block aspect-[630/324] w-[118%] max-w-none -translate-x-[9%]"
           />
