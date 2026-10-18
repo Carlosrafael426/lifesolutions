@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, Mail, MapPin } from 'lucide-react';
+import { ChevronDown, Mail } from 'lucide-react';
 import { CONTACT, CONTACT_INTRO, SOLUTIONS } from '../data/content';
 import { Button } from './Button';
 import { Kicker } from './Kicker';
@@ -123,15 +123,15 @@ export const Contact: React.FC = () => {
             </li>
             <li className="flex items-center gap-[18px]">
               <WhatsappIcon className="icon-glow h-5 w-5 shrink-0 text-cyan" />
-              {CONTACT.phone}
-            </li>
-            <li className="flex items-start gap-[18px]">
-              <MapPin className="icon-glow mt-0.5 h-5 w-5 shrink-0 text-cyan" strokeWidth={1.5} />
-              <span className="leading-[17px]">
-                {CONTACT.place[0]}
-                <br />
-                {CONTACT.place[1]}
-              </span>
+              <a
+                href={`https://wa.me/${CONTACT.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`WhatsApp ${CONTACT.phone}`}
+                className="hover:text-cyan"
+              >
+                {CONTACT.phone}
+              </a>
             </li>
           </ul>
 

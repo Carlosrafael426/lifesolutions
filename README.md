@@ -23,7 +23,7 @@ Início (hero + barra de diferenciais) · Soluções · Projetos em destaque (ca
 | O quê | Onde |
 | --- | --- |
 | Todos os textos, serviços, projetos e números | [`src/data/content.ts`](src/data/content.ts) |
-| **Contatos (e-mail, telefone, WhatsApp, redes)** | objeto `CONTACT` em `src/data/content.ts` — hoje são **placeholders do layout** |
+| **Contatos (e-mail, telefone, WhatsApp, redes)** | objeto `CONTACT` em `src/data/content.ts` — telefone/WhatsApp reais; **e-mail, Instagram e LinkedIn ainda são placeholders** |
 | Cores e estilos compartilhados | `:root` em [`src/index.css`](src/index.css) |
 | Imagens | [`src/assets/img/`](src/assets/img/) |
 

@@ -35,15 +35,15 @@ export interface Project {
 }
 
 /* ---------------- CONTATO ----------------
- * PLACEHOLDERS copiados do layout. Trocar pelos dados reais antes de divulgar o site:
- * todo o site lê daqui (formulário, coluna de contato e rodapé).
+ * Todo o site lê daqui (formulário e coluna de contato).
+ * O e-mail e as redes Instagram/LinkedIn ainda são PLACEHOLDERS do layout.
  */
 export const CONTACT = {
   email: 'contato@lifesolutions.com.br',
-  phone: '(41) 98765-4321',
-  /** Número do WhatsApp só com dígitos (55 + DDD + número). Placeholder inválido de propósito. */
-  whatsapp: '5500000000000',
-  place: ['Fazenda Rio Grande - PR', 'Atendemos todo o Brasil'],
+  /** Telefone e WhatsApp (o mesmo número). */
+  phone: '(41) 98864-8412',
+  /** Número do WhatsApp só com dígitos (55 + DDD + número), usado no formulário e no link. */
+  whatsapp: '5541988648412',
   social: {
     instagram: '#',
     linkedin: '#',
