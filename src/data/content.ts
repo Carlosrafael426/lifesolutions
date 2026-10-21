@@ -222,7 +222,12 @@ export const ABOUT = {
 /* ---------------- CONTATO (seção) ---------------- */
 export const CONTACT_INTRO = {
   kicker: 'Vamos conversar',
-  title: ['Seu projeto começa', 'aqui!'],
-  text: 'Conte pra gente o que você precisa. Vamos transformar sua ideia em uma solução digital de verdade.',
-  closing: 'Vamos construir algo incrível juntos.',
+  title: ['Sua ideia merece', 'virar realidade.'],
+  paragraphs: [
+    'A LifeSolutions cria sistemas, sites, plataformas e automações sob medida para fazer o seu negócio vender mais, trabalhar menos no manual e crescer com segurança. Você fala com quem desenvolve: sem intermediários, sem enrolação e com tudo combinado por escrito.',
+    'Quer saber como a tecnologia pode ajudar a sua empresa? Vamos bater um papo. É rápido, é de graça e sem nenhum compromisso: você conhece nosso jeito de trabalhar e sai com ideias novas, fechando ou não com a gente.',
+  ],
+  perks: ['Conversa 100% gratuita', 'Sem compromisso', 'Resposta rápida'],
+  cta: 'Conversar no WhatsApp',
+  message: 'Olá! Vim pelo site da LifeSolutions e gostaria de conhecer o trabalho de vocês, sem compromisso.',
 };
