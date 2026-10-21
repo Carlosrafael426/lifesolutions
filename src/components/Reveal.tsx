@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-type Variant = 'up' | 'fade' | 'scale' | 'blur';
+type Variant = 'up' | 'fade' | 'scale';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -17,7 +17,6 @@ const HIDDEN: Record<Variant, string> = {
   up: 'opacity-0 translate-y-8',
   fade: 'opacity-0',
   scale: 'opacity-0 scale-95',
-  blur: 'opacity-0 blur-[6px]',
 };
 
 /** Fade / slide-in quando entra na viewport. Dispara uma vez. */
@@ -52,8 +51,10 @@ export const Reveal: React.FC<RevealProps> = ({
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={
-        `transition-all duration-700 ease-out will-change-transform ${
-          shown ? 'opacity-100 translate-y-0 scale-100 blur-0' : HIDDEN[variant]
+        // só opacidade e posição (baratas para a GPU); will-change só enquanto escondido,
+        // senão dezenas de camadas ficariam ocupando memória à toa
+        `transition-[opacity,translate,scale] duration-700 ease-out ${
+          shown ? 'opacity-100' : `will-change-transform ${HIDDEN[variant]}`
         }` + (className ? ` ${className}` : '')
       }
     >

@@ -62,12 +62,64 @@ export const NAV_LINKS: NavItem[] = [
 
 /* ---------------- HERO ---------------- */
 export const HERO = {
-  kicker: 'Desenvolvimento de software',
-  title: ['Transformamos', 'ideias em'],
-  highlight: 'soluções digitais',
+  badge: 'desenvolvimento_de_software',
+  title: 'Transformamos ideias em',
+  highlight: 'soluções digitais.',
   lead:
     'Na LifeSolutions, desenvolvemos sistemas, sites e plataformas que impulsionam o seu negócio. Tecnologia, performance e um time que realmente se importa com o seu resultado.',
 };
+
+export interface HeroNode {
+  sigla: string;
+  nome: string;
+  texto: string;
+  tags: string[];
+  /** 0 = ciano, 1 = azul */
+  accent: 0 | 1;
+  /** posição na área da rede (fração da largura e da altura): desktop e celular */
+  pos: [number, number];
+  posMobile: [number, number];
+}
+
+/** Nós de serviço presos à rede neural do hero (abrem um card no hover/clique). */
+export const HERO_NODES: HeroNode[] = [
+  {
+    sigla: 'SW',
+    nome: 'Sistemas Web',
+    texto: 'Sistemas sob medida para organizar e automatizar a operação da sua empresa.',
+    tags: ['React', 'Node', 'PostgreSQL'],
+    accent: 0,
+    pos: [0.32, 0.15],
+    posMobile: [0.3, 0.1],
+  },
+  {
+    sigla: 'LP',
+    nome: 'Sites e Landing Pages',
+    texto: 'Sites rápidos e bonitos, pensados para transformar visitantes em clientes.',
+    tags: ['SEO', 'Mobile', 'Performance'],
+    accent: 1,
+    pos: [0.12, 0.62],
+    posMobile: [0.33, 0.64],
+  },
+  {
+    sigla: 'SaaS',
+    nome: 'Plataformas SaaS',
+    texto: 'Produtos em nuvem com login, planos e painel, prontos para crescer.',
+    tags: ['Cloud', 'APIs', 'Assinaturas'],
+    accent: 0,
+    pos: [0.8, 0.3],
+    posMobile: [0.7, 0.37],
+  },
+  {
+    sigla: 'IA',
+    nome: 'Automação e IA',
+    texto: 'Integrações e agentes de IA que tiram o trabalho manual do seu dia a dia.',
+    tags: ['Integrações', 'Agentes', 'WhatsApp'],
+    accent: 1,
+    pos: [0.64, 0.84],
+    posMobile: [0.68, 0.9],
+  },
+];
 
 export const FEATURES: { icon: LucideIcon; lines: [string, string] }[] = [
   { icon: CodeXml, lines: ['Código limpo', 'e escalável'] },

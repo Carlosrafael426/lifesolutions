@@ -5,7 +5,7 @@ import { Button } from './Button';
 import { Kicker } from './Kicker';
 import { Reveal } from './Reveal';
 import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from './SocialIcons';
-import swirlContact from '../assets/img/swirl-contact.jpg';
+import swirlContact from '../assets/img/swirl-contact.webp';
 
 const fieldCls =
   'peer w-full rounded-[7px] border border-[#15262e] bg-input px-3 text-[16px] text-text outline-none transition-colors focus:border-cyan/60 lg:text-[12px]';
@@ -33,8 +33,8 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contato" className="relative overflow-hidden border-t border-[#0f252d] bg-bg-teal">
-      <img src={swirlContact} alt="" className="blend-screen absolute right-0 top-0 hidden h-full lg:block" />
+    <section id="contato" className="relative overflow-hidden border-t border-[#0f252d] bg-[#000f16]/75">
+      <img src={swirlContact} alt="" className="deco absolute right-0 top-0 hidden h-full lg:block" />
 
       <div className="container-ls relative grid grid-cols-1 gap-10 py-16 lg:grid-cols-[372px_554px_1fr] lg:items-start lg:gap-x-[30px] lg:py-8">
         <Reveal className="lg:pt-[18px]">

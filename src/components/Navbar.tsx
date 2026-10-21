@@ -36,13 +36,14 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // No topo o menu deixa o rosto do hero aparecer por trás (como no layout); ao rolar, fica sólido.
+  // No topo o menu deixa a rede neural aparecer por trás; ao rolar, fica quase sólido.
+  // (sem backdrop-filter: desfocar o canvas animado a cada quadro pesa em máquinas modestas)
   const translucent = !scrolled && !open;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-white/[0.05] transition-[background-color,backdrop-filter] duration-300 ${
-        translucent ? 'nav-hero' : 'bg-bg-nav/90 backdrop-blur-xl'
+      className={`fixed inset-x-0 top-0 z-50 border-b border-white/[0.05] transition-[background-color] duration-300 ${
+        translucent ? 'nav-top' : 'nav-solid'
       }`}
     >
       <nav className="container-ls flex h-20 items-center lg:h-24">

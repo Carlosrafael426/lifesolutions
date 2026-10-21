@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative bg-bg">
+    <footer className="relative bg-[#01070d]/90">
       <div className="h-px bg-[#15a8b4] shadow-[0_0_10px_rgba(21,168,180,0.7)]" />
       <div className="container-ls flex flex-col items-center gap-6 py-8 lg:h-[113px] lg:flex-row lg:py-0 lg:pb-4">
         <Logo size="sm" className="lg:-ml-1.5" />

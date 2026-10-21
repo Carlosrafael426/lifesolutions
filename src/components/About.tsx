@@ -4,11 +4,11 @@ import { Button } from './Button';
 import { Kicker } from './Kicker';
 import { Reveal } from './Reveal';
 import officePhoto from '../assets/img/about-office.jpg';
-import ring from '../assets/img/ring-about.jpg';
+import ring from '../assets/img/ring-about.webp';
 
 export const About: React.FC = () => {
   return (
-    <section id="sobre" className="relative overflow-hidden bg-bg lg:min-h-[349px]">
+    <section id="sobre" className="relative overflow-hidden lg:min-h-[349px]">
       {/* foto do escritório: no desktop ocupa a esquerda até a borda */}
       <img
         src={officePhoto}
@@ -19,7 +19,7 @@ export const About: React.FC = () => {
       <img
         src={ring}
         alt=""
-        className="blend-screen absolute top-0 hidden h-full lg:block"
+        className="deco absolute top-0 hidden h-full lg:block"
         style={{ right: 'min(0px, calc((100vw - 1440px) / 2))' }}
       />
 

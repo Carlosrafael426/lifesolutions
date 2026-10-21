@@ -3,13 +3,13 @@ import { SOLUTIONS, SOLUTIONS_INTRO } from '../data/content';
 import { Button } from './Button';
 import { Kicker } from './Kicker';
 import { Reveal } from './Reveal';
-import swirlSolutions from '../assets/img/swirl-solutions.jpg';
+import swirlSolutions from '../assets/img/swirl-solutions.webp';
 
 export const Solutions: React.FC = () => {
   const s = SOLUTIONS_INTRO;
   return (
-    <section id="solucoes" className="relative overflow-hidden bg-bg pt-16 pb-24 lg:pt-[62px] lg:pb-[30px]">
-      <img src={swirlSolutions} alt="" className="blend-screen absolute bottom-0 left-0 w-[340px] sm:w-[509px]" />
+    <section id="solucoes" className="relative overflow-hidden pt-16 pb-24 lg:pt-[62px] lg:pb-[30px]">
+      <img src={swirlSolutions} alt="" className="deco absolute bottom-0 left-0 w-[340px] sm:w-[509px]" />
 
       <div className="container-ls relative grid grid-cols-1 items-start gap-12 lg:grid-cols-[455px_1fr] lg:gap-[49px]">
         <Reveal className="lg:pt-6">

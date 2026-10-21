@@ -33,7 +33,7 @@ export const Projects: React.FC = () => {
     <section
       id="projetos"
       className="relative"
-      style={{ background: 'linear-gradient(180deg, #091c26 0%, #03151d 28%, #010a11 70%, #010a10 100%)' }}
+      style={{ background: 'linear-gradient(180deg, rgba(9,28,38,0.82) 0%, rgba(3,21,29,0.7) 28%, rgba(1,10,17,0.62) 70%, rgba(1,10,16,0.66) 100%)' }}
     >
       <div className="glow-line" />
       <div className="container-ls grid grid-cols-1 gap-10 py-16 lg:grid-cols-[1fr_775px_49px] lg:items-end lg:gap-x-6 lg:gap-y-0 lg:pt-[38px] lg:pb-[42px]">

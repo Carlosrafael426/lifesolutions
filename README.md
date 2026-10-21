@@ -31,10 +31,20 @@ As imagens (metais, foto do escritório, logo e telas dos projetos) foram recort
 do próprio layout, que tem só 1024px de largura. Para ficarem nítidas em telas grandes,
 basta substituir os arquivos por versões em alta resolução **com o mesmo nome**.
 
-O hero usa um vídeo (`src/assets/video/hero.mp4`, convertido de um GIF): a animação toca uma vez
-ao abrir o site e depois fica num vai-e-volta suave da parte final (ver `src/components/HeroVideo.tsx`;
-o arquivo já termina com esse trecho de trás para frente). A capa (`hero-poster.jpg`) aparece
-enquanto o vídeo carrega e para quem ativou "reduzir movimento".
+### Rede neural de fundo
+
+O site inteiro tem uma rede neural 3D animada atrás do conteúdo ([`src/lib/neuralNet.ts`](src/lib/neuralNet.ts)),
+e o hero tem nós de serviço presos a ela que abrem um card (textos em `HERO_NODES`, em `content.ts`).
+Ela foi feita para rodar em qualquer máquina:
+
+- **um único canvas**, fixo e do tamanho da janela (nunca da altura da página);
+- o brilho dos nós é desenhado uma vez e só "carimbado" a cada quadro; as linhas saem em ~12 traços por quadro;
+- sem `backdrop-filter`, `mix-blend-mode` ou filtros CSS sobre o canvas (as imagens decorativas são WebP com transparência);
+- **qualidade automática**: celulares e máquinas modestas já começam num nível mais leve, e se os quadros
+  atrasarem o motor reduz sozinho nós, resolução e quadros por segundo;
+- pausa com a aba escondida; com "reduzir movimento", mostra um quadro parado.
+
+Os ajustes (cores, velocidade, densidade, níveis de qualidade) ficam nas constantes do topo de `neuralNet.ts`.
 
 O formulário de contato não envia nada para servidor: ele abre o WhatsApp com a mensagem
 pronta, no número de `CONTACT.whatsapp`.
