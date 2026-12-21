@@ -103,7 +103,8 @@ npm run lint     # oxlint
 
 `vite.config.ts` usa `base: './'` (caminhos relativos), então o build funciona em qualquer
 host, inclusive GitHub Pages em subpasta. O workflow
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publica no GitHub Pages a cada push e passa
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publica no GitHub Pages a cada push na `main`
+(https://carlosrafael426.github.io/lifesolutions/) e passa
 ao build o endereço real do Pages (`VITE_SITE_URL`), para o canonical e o sitemap apontarem para ele.
 Em outro host, defina `VITE_SITE_URL` no ambiente do build (ou no `.env`).
 
