@@ -1,37 +1,68 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { PROJECTS, PROJECTS_INTRO } from '../data/content';
+import { PROJECTS, PROJECTS_INTRO, type Project } from '../data/content';
 import { Button } from './Button';
 import { Kicker } from './Kicker';
 import { Reveal } from './Reveal';
 
-/** Quantos cards cabem na largura atual: 1 no celular, 2 no tablet, 3 no desktop. */
-function useVisibleCount() {
-  const get = () => (window.matchMedia('(min-width: 1024px)').matches ? 3 : window.matchMedia('(min-width: 640px)').matches ? 2 : 1);
-  const [count, setCount] = useState(get);
-  useEffect(() => {
-    const onResize = () => setCount(get());
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-  return count;
-}
-
 const pad = (n: number) => String(n).padStart(2, '0');
+
+/* Todos os projetos vão para o HTML (o Google lê todos); quantos aparecem é o CSS que decide:
+ * 1 no celular, 2 no tablet, 3 no desktop. Sem medir a tela em JS, o HTML pré-renderizado
+ * e o do navegador são iguais. */
+const SLOT_CLASS = ['', 'hidden sm:block', 'hidden lg:block'];
+const slotClass = (k: number) => SLOT_CLASS[k] ?? 'hidden';
+
+const ProjectCard: React.FC<{ project: Project }> = ({ project: p }) => {
+  const body = (
+    <>
+      <img
+        src={p.image}
+        alt={p.alt}
+        width={336}
+        height={208}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[247/155] w-full object-cover"
+      />
+      <div className="flex items-end justify-between gap-3 px-[18px] pt-[15px] pb-[19px]">
+        <div>
+          <h3 className="text-[13.5px] font-semibold text-text">{p.title}</h3>
+          <p className="mt-1 text-[10.5px] text-text-2">{p.subtitle}</p>
+        </div>
+        {p.href && (
+          <ArrowRight className="mb-0.5 h-4 w-4 shrink-0 text-cyan transition-transform group-hover:translate-x-0.5" />
+        )}
+      </div>
+    </>
+  );
+  const cls = 'group block overflow-hidden rounded-xl border border-[#1b3540]';
+  const bg = { background: 'linear-gradient(180deg, #0a1c28 0%, #011018 100%)' };
+
+  return p.href ? (
+    <a href={p.href} target="_blank" rel="noopener" className={`${cls} transition-colors hover:border-cyan/40`} style={bg}>
+      {body}
+    </a>
+  ) : (
+    <div className={cls} style={bg}>
+      {body}
+    </div>
+  );
+};
 
 export const Projects: React.FC = () => {
   const total = PROJECTS.length;
-  const visible = Math.min(useVisibleCount(), total);
   const [start, setStart] = useState(0);
   const touchX = useRef<number | null>(null);
 
   const prev = () => setStart((s) => (s - 1 + total) % total);
   const next = () => setStart((s) => (s + 1) % total);
-  const shown = Array.from({ length: visible }, (_, k) => PROJECTS[(start + k) % total]);
+  const ordered = PROJECTS.map((_, k) => PROJECTS[(start + k) % total]);
 
   return (
     <section
       id="projetos"
+      aria-labelledby="projetos-titulo"
       className="relative"
       style={{ background: 'linear-gradient(180deg, rgba(9,28,38,0.82) 0%, rgba(3,21,29,0.7) 28%, rgba(1,10,17,0.62) 70%, rgba(1,10,16,0.66) 100%)' }}
     >
@@ -39,14 +70,14 @@ export const Projects: React.FC = () => {
       <div className="container-ls grid grid-cols-1 gap-10 py-16 lg:grid-cols-[1fr_775px_49px] lg:items-end lg:gap-x-6 lg:gap-y-0 lg:pt-[38px] lg:pb-[42px]">
         <Reveal className="lg:pb-px">
           <Kicker>{PROJECTS_INTRO.kicker}</Kicker>
-          <h2 className="mt-2.5 text-[25px] font-medium leading-8">
-            <span className="block text-[#d6fbfd]">{PROJECTS_INTRO.title[0]}</span>
+          <h2 id="projetos-titulo" className="mt-2.5 text-[25px] font-medium leading-8">
+            <span className="block text-[#d6fbfd]">{PROJECTS_INTRO.title[0]}</span>{' '}
             <span className="block">{PROJECTS_INTRO.title[1]}</span>
           </h2>
           <p className="mt-4 max-w-[360px] text-[12.5px] leading-[19px] text-text/90">{PROJECTS_INTRO.text}</p>
           <div className="mt-6">
-            <Button href={PROJECTS_INTRO.allHref} external variant="outline" className="h-[41px] w-[201px] px-5">
-              Ver todos os projetos
+            <Button href="#contato" variant="outline" className="h-[41px] w-[201px] px-5">
+              {PROJECTS_INTRO.cta}
             </Button>
           </div>
         </Reveal>
@@ -63,24 +94,9 @@ export const Projects: React.FC = () => {
             touchX.current = null;
           }}
         >
-          {shown.map((p) => (
-            <li key={`${p.title}-${start}`} className="animate-card-in">
-              <a
-                href={p.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group block overflow-hidden rounded-xl border border-[#1b3540] transition-colors hover:border-cyan/40"
-                style={{ background: 'linear-gradient(180deg, #0a1c28 0%, #011018 100%)' }}
-              >
-                <img src={p.image} alt={`Projeto ${p.title}`} className="aspect-[247/155] w-full object-cover" />
-                <div className="flex items-end justify-between gap-3 px-[18px] pt-[15px] pb-[19px]">
-                  <span>
-                    <span className="block text-[13.5px] font-semibold text-text">{p.title}</span>
-                    <span className="mt-1 block text-[10.5px] text-text-2">{p.subtitle}</span>
-                  </span>
-                  <ArrowRight className="mb-0.5 h-4 w-4 shrink-0 text-cyan transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </a>
+          {ordered.map((p, k) => (
+            <li key={`${p.title}-${start}`} className={`animate-card-in ${slotClass(k)}`}>
+              <ProjectCard project={p} />
             </li>
           ))}
         </ul>

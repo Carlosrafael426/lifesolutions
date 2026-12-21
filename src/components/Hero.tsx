@@ -5,11 +5,16 @@ import { heroBridge } from '../lib/neuralNet';
 
 /* Hero no formato do projeto DevClub: texto à esquerda, rede neural 3D (o fundo do site, ver
  * NeuralBackground) com nós de serviço que abrem um card, e uma varredura de abertura que
- * "revela" a cena uma vez por sessão. */
+ * "revela" a cena uma vez por sessão.
+ *
+ * Quem decide se a varredura roda é o script no <head> do index.html (marca <html data-scan>),
+ * antes da primeira pintura: o HTML pré-renderizado já nasce com o conteúdo coberto pelo CSS,
+ * sem piscar o texto antes do JavaScript chegar. Se o JS não carregar, o CSS revela tudo sozinho. */
 
-const SCAN_KEY = 'ls_hero_scan_seen';
+const SCAN_KEY = 'ls_hero_scan_seen'; // o mesmo nome do script do index.html
 const SCAN_MS = 3100;
-const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Se o JS chegar depois disto, a animação de segurança do CSS já mostrou o conteúdo: não varre. */
+const SCAN_LATE_MS = 4500;
 const easeInOut = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
 export const Hero: React.FC = () => {
@@ -70,6 +75,20 @@ export const Hero: React.FC = () => {
     };
   }, []);
 
+  // Fora da tela, as animações em loop do hero (cursor piscando e bolinha pulsando) pausam: sem
+  // isso o navegador recalcula o estilo delas 60 vezes por segundo mesmo com ninguém vendo.
+  // Voltam a piscar iguais quando o hero reaparece (index.css, [data-away]).
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) delete root.dataset.away;
+      else root.dataset.away = '';
+    });
+    io.observe(root);
+    return () => io.disconnect();
+  }, []);
+
   // Varredura de abertura: uma vez por sessão, sem biblioteca de animação (só CSS vars num rAF)
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -77,24 +96,24 @@ export const Hero: React.FC = () => {
     const scan = scanRef.current;
     if (!root || !content || !scan) return;
 
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SCAN_KEY) === '1';
-    } catch {
-      /* navegação privada: roda a varredura */
-    }
+    const html = document.documentElement;
     const finish = () => {
+      html.removeAttribute('data-scan');
       content.style.clipPath = '';
+      content.style.animation = '';
       heroBridge.reveal = 1;
       scan.classList.add('is-done');
       setNodesIn(true);
     };
-    if (seen || prefersReduced()) {
+    if (!html.hasAttribute('data-scan') || performance.now() > SCAN_LATE_MS) {
       scan.style.display = 'none';
       finish();
       return;
     }
 
+    // daqui em diante o JS controla o recorte (estilo inline) e a animação de segurança sai
+    content.style.animation = 'none';
+    content.style.clipPath = 'inset(0 0 100% 0)';
     heroBridge.reveal = 0;
     const height = root.getBoundingClientRect().height;
     const start = performance.now();
@@ -103,8 +122,8 @@ export const Hero: React.FC = () => {
       const k = Math.min(1, (now - start) / SCAN_MS);
       const y = -40 + easeInOut(k) * (height + 80);
       const pct = Math.min(100, Math.max(0, (y / height) * 100));
-      root.style.setProperty('--scan-y', `${y}px`);
-      root.style.setProperty('--scan-pct', `${Math.round(pct)}`);
+      scan.style.setProperty('--scan-y', `${y}px`);
+      scan.style.setProperty('--scan-pct', `${Math.round(pct)}`);
       content.style.clipPath = `inset(0 0 ${100 - pct}% 0)`;
       heroBridge.reveal = Math.min(1, pct / 70);
       if (k < 1) {
@@ -122,6 +141,7 @@ export const Hero: React.FC = () => {
     return () => {
       cancelAnimationFrame(raf);
       content.style.clipPath = '';
+      content.style.animation = '';
       heroBridge.reveal = 1;
     };
   }, []);
@@ -154,7 +174,7 @@ export const Hero: React.FC = () => {
       {/* halo escuro atrás do texto e vinheta: legibilidade sem esconder a rede */}
       <div aria-hidden="true" className="hero-halo pointer-events-none absolute inset-0" />
 
-      <div ref={contentRef} className="relative z-[3] flex flex-1 flex-col">
+      <div ref={contentRef} className="hero-content relative z-[3] flex flex-1 flex-col">
         <div className="container-ls flex flex-1 flex-col gap-8 pt-28 pb-6 lg:flex-row lg:items-center lg:gap-14 lg:pt-28">
           <div className="max-w-[500px] shrink-0">
             <span className="hero-badge inline-flex items-center gap-2 rounded-md px-3.5 py-[5px] font-mono text-[13px] text-cyan">
@@ -237,7 +257,7 @@ export const Hero: React.FC = () => {
                 {i > 0 && <span className="absolute left-0 top-1/2 hidden h-9 w-px -translate-y-1/2 bg-[#304447] lg:block" />}
                 <Icon className="icon-glow h-8 w-8 shrink-0 text-cyan lg:h-10 lg:w-10" strokeWidth={1.4} />
                 <span className="text-[12.5px] leading-5 text-text lg:text-[13px]">
-                  {lines[0]}
+                  {lines[0]}{' '}
                   <br />
                   {lines[1]}
                 </span>

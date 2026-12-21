@@ -2,20 +2,36 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="LifeSolutions — desenvolvimento de software. Sistemas, plataformas SaaS, sites, automações e aplicativos sob medida, com tecnologia, performance e suporte próximo." />
-    <meta property="og:title" content="LifeSolutions | Desenvolvimento de software" />
-    <meta property="og:description" content="Transformamos ideias em soluções digitais: sistemas, sites e plataformas que impulsionam o seu negócio." />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <!--app-head-->
+    <!-- No build, este bloco vira título, descrição, canonical, cartões de compartilhamento
+         e dados estruturados (src/data/seo.ts, via scripts/prerender.mjs). -->
+    <title>LifeSolutions</title>
+    <!--/app-head-->
     <meta name="theme-color" content="#01070d" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/png" sizes="96x96" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+      // Varredura de abertura do hero: decide antes da primeira pintura, para o HTML
+      // pré-renderizado não piscar (ver src/components/Hero.tsx). Robôs de busca veem tudo direto.
+      (function () {
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem('ls_hero_scan_seen') === '1';
+        } catch (e) {}
+        if (!seen && !/bot|crawl|spider/i.test(navigator.userAgent) && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+          document.documentElement.setAttribute('data-scan', '');
+      })();
+    </script>
 
-    <title>LifeSolutions | Desenvolvimento de software</title>
+    <!-- as fontes vêm do próprio site (src/fonts.css), não do Google Fonts -->
+    <noscript>
+      <!-- sem JavaScript, o conteúdo que entra com animação aparece direto -->
+      <style>[data-reveal] { opacity: 1 !important; translate: none !important; scale: none !important; }</style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

@@ -8,10 +8,14 @@ import ring from '../assets/img/ring-about.webp';
 
 export const About: React.FC = () => {
   return (
-    <section id="sobre" className="relative overflow-hidden lg:min-h-[349px]">
+    <section id="sobre" aria-labelledby="sobre-titulo" className="relative overflow-hidden lg:min-h-[349px]">
       {/* foto do escritório: no desktop ocupa a esquerda até a borda */}
       <img
         src={officePhoto}
+        width={880}
+        height={494}
+        loading="lazy"
+        decoding="async"
         alt="Escritório da LifeSolutions com monitores e as palavras Ideias, Código, Soluções e Life Solutions na parede"
         className="fade-bottom aspect-[440/247] w-full object-cover lg:fade-right lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:h-full lg:w-[42.6%]"
       />
@@ -19,14 +23,18 @@ export const About: React.FC = () => {
       <img
         src={ring}
         alt=""
-        className="deco absolute top-0 hidden h-full lg:block"
+        width={438}
+        height={496}
+        loading="lazy"
+        decoding="async"
+        className="deco absolute top-0 hidden h-full w-auto lg:block"
         style={{ right: 'min(0px, calc((100vw - 1440px) / 2))' }}
       />
 
       <div className="container-ls relative">
         <Reveal className="pt-6 pb-16 lg:ml-[44.2%] lg:max-w-[450px] lg:pt-[33px] lg:pb-[25px]">
           <Kicker>{ABOUT.kicker}</Kicker>
-          <h2 className="mt-2 text-[25px] font-semibold leading-tight">{ABOUT.title}</h2>
+          <h2 id="sobre-titulo" className="mt-2 text-[25px] font-semibold leading-tight">{ABOUT.title}</h2>
           {ABOUT.paragraphs.map((p, i) => (
             <p key={i} className={`${i === 0 ? 'mt-2.5' : 'mt-3'} text-[12.5px] leading-[18.5px] text-text/90`}>
               {p}

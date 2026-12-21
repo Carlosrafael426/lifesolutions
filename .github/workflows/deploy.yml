@@ -23,9 +23,14 @@ jobs:
         with:
           node-version: 20
           cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build
-      - uses: actions/configure-pages@v5
+        env:
+          # endereço real do site (o domínio próprio, se configurado no Pages): vai para o
+          # canonical, o sitemap e os cartões de compartilhamento (src/data/seo.ts)
+          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

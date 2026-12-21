@@ -8,14 +8,14 @@ import swirlSolutions from '../assets/img/swirl-solutions.webp';
 export const Solutions: React.FC = () => {
   const s = SOLUTIONS_INTRO;
   return (
-    <section id="solucoes" className="relative overflow-hidden pt-16 pb-24 lg:pt-[62px] lg:pb-[30px]">
-      <img src={swirlSolutions} alt="" className="deco absolute bottom-0 left-0 w-[340px] sm:w-[509px]" />
+    <section id="solucoes" aria-labelledby="solucoes-titulo" className="relative overflow-hidden pt-16 pb-24 lg:pt-[62px] lg:pb-[30px]">
+      <img src={swirlSolutions} alt="" width={724} height={160} loading="lazy" decoding="async" className="deco absolute bottom-0 left-0 w-[340px] sm:w-[509px]" />
 
       <div className="container-ls relative grid grid-cols-1 items-start gap-12 lg:grid-cols-[455px_1fr] lg:gap-[49px]">
         <Reveal className="lg:pt-6">
           <Kicker>{s.kicker}</Kicker>
-          <h2 className="mt-2.5 text-[28px] font-semibold leading-[1.22] sm:text-[30px]">
-            {s.title}
+          <h2 id="solucoes-titulo" className="mt-2.5 text-[28px] font-semibold leading-[1.22] sm:text-[30px]">
+            {s.title}{' '}
             <br />
             {s.titleLead} <span className="text-cyan">{s.highlight}</span>
           </h2>

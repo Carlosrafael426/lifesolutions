@@ -11,6 +11,15 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  experimental: {
+    // Imagens importadas no código viram './assets/...' tanto no navegador quanto no HTML
+    // pré-renderizado (scripts/prerender.mjs). Sem isto o build do servidor gera '/assets/...'
+    // (quebra em subpasta) e o do navegador uma URL absoluta: o HTML e a hidratação divergem.
+    // Vale porque o site é uma página só, na raiz do endereço publicado.
+    renderBuiltUrl(filename, { hostType }) {
+      if (hostType === 'js') return `./${filename}`
+    },
+  },
   server: {
     port: 3030,
     strictPort: true,
@@ -22,5 +31,3 @@ export default defineConfig({
     host: true,
   },
 })
-
-

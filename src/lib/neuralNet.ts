@@ -322,10 +322,12 @@ export class NeuralNet {
         const an = anchors[ai];
         const fx = Math.sin(t * 0.8 + ai * 1.7) * 7;
         const fy = Math.cos(t * 0.7 + ai * 2.3) * 7;
-        heroBridge.onFloat?.(ai, fx, fy);
         an.x += fx;
         an.y += fy;
+        // fora da tela (com folga maior que a pílula e o card aberto): não mexe no DOM. Ao voltar,
+        // a posição é atualizada antes de a pílula reaparecer, então nada muda para quem vê.
         if (an.y < -120 || an.y > H + 120) continue;
+        heroBridge.onFloat?.(ai, fx, fy);
         // 3 mais próximos (sem ordenar a lista toda)
         let b0 = -1, b1 = -1, b2 = -1, d0 = 1e12, d1 = 1e12, d2v = 1e12;
         for (let i = 0; i < n; i++) {

@@ -9,17 +9,16 @@ interface RevealProps {
   variant?: Variant;
 }
 
-const prefersReduced =
-  typeof window !== 'undefined' &&
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
 const HIDDEN: Record<Variant, string> = {
   up: 'opacity-0 translate-y-8',
   fade: 'opacity-0',
   scale: 'opacity-0 scale-95',
 };
 
-/** Fade / slide-in quando entra na viewport. Dispara uma vez. */
+/** Fade / slide-in quando entra na viewport. Dispara uma vez.
+ * Começa escondido também no HTML pré-renderizado (igual ao do navegador, sem divergência na
+ * hidratação). Pelo atributo data-reveal, o CSS mostra tudo direto com "reduzir movimento"
+ * (index.css) e sem JavaScript (<noscript> do index.html). */
 export const Reveal: React.FC<RevealProps> = ({
   children,
   className = '',
@@ -27,10 +26,9 @@ export const Reveal: React.FC<RevealProps> = ({
   variant = 'up',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState<boolean>(prefersReduced);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    if (prefersReduced) return;
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
@@ -49,6 +47,7 @@ export const Reveal: React.FC<RevealProps> = ({
   return (
     <div
       ref={ref}
+      data-reveal=""
       style={{ transitionDelay: `${delay}ms` }}
       className={
         // só opacidade e posição (baratas para a GPU); will-change só enquanto escondido,

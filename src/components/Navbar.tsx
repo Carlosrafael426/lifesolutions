@@ -46,7 +46,7 @@ export const Navbar: React.FC = () => {
         translucent ? 'nav-top' : 'nav-solid'
       }`}
     >
-      <nav className="container-ls flex h-20 items-center lg:h-24">
+      <nav aria-label="Principal" className="container-ls flex h-20 items-center lg:h-24">
         <Logo />
 
         <ul className="ml-12 hidden items-center gap-7 lg:flex xl:ml-32 xl:gap-10">
@@ -56,7 +56,7 @@ export const Navbar: React.FC = () => {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  aria-current={isActive ? 'true' : undefined}
+                  aria-current={isActive ? 'location' : undefined}
                   className={`text-[13.5px] font-medium transition-colors ${
                     isActive ? 'text-cyan' : 'text-text hover:text-cyan'
                   }`}

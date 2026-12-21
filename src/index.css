@@ -88,7 +88,7 @@
 
 /* pílula com borda ciano */
 .btn-outline {
-  border: 1px solid color-mix(in srgb, var(--c-cyan) 70%, transparent);
+  border: 1px solid rgba(0, 240, 255, 0.7); /* = ciano a 70%; sem color-mix, igual em navegador antigo */
   color: var(--c-text);
   background: rgba(0, 240, 255, 0.02);
   box-shadow: inset 0 0 14px -8px rgba(0, 240, 255, 0.6);
@@ -147,6 +147,9 @@
 }
 .hero-caret { animation: caret 1.05s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
+/* hero fora da tela (Hero.tsx): as animações em loop pausam, sem custo enquanto ninguém vê */
+.hero[data-away] .hero-caret,
+.hero[data-away] .animate-pulse { animation-play-state: paused; }
 
 /* botão principal: ciano sólido, ícone num círculo escuro, sobe e brilha no hover */
 .hero-cta {
@@ -254,15 +257,21 @@
 }
 
 /* varredura de abertura (uma vez por sessão) */
-.hero { --scan-y: -40px; --scan-pct: 0; }
-.scan { position: absolute; inset: 0; z-index: 6; pointer-events: none; transition: opacity 0.6s; }
+/* o script do <head> marca <html data-scan> quando a varredura vai rodar: o conteúdo do hero já
+   nasce coberto, sem piscar antes do JS. Se o JS não chegar, a animação de segurança revela tudo. */
+[data-scan] .hero-content { clip-path: inset(0 0 100% 0); animation: scan-fallback 0s 5s forwards; }
+@keyframes scan-fallback { to { clip-path: none; } }
+/* as variáveis ficam no próprio .scan e o movimento é transform: mudar a cada quadro não recalcula
+   o estilo do hero inteiro nem conta como "layout pulando" (CLS) para o Google */
+.scan { --scan-y: -40px; --scan-pct: 0; position: absolute; inset: 0; z-index: 6; pointer-events: none; transition: opacity 0.6s; }
 .scan.is-done { opacity: 0; }
 .scan__glow {
   position: absolute;
   left: 0;
   right: 0;
   height: 130px;
-  top: calc(var(--scan-y) - 130px);
+  top: 0;
+  transform: translateY(calc(var(--scan-y) - 130px));
   background-image:
     repeating-linear-gradient(to bottom, rgba(0, 229, 255, 0.06) 0px, rgba(0, 229, 255, 0.06) 1px, transparent 1px, transparent 4px),
     linear-gradient(to bottom, rgba(0, 229, 255, 0) 0%, rgba(0, 229, 255, 0.12) 60%, rgba(0, 229, 255, 0.24) 100%);
@@ -272,17 +281,19 @@
   left: 0;
   right: 0;
   height: 2px;
-  top: var(--scan-y);
+  top: 0;
+  transform: translateY(var(--scan-y));
   background: #00e5ff;
   box-shadow: 0 0 8px 1px #00e5ff, 0 0 26px 5px rgba(0, 229, 255, 0.5);
 }
-.scan__bracket { position: absolute; top: calc(var(--scan-y) - 22px); width: 22px; height: 22px; border: 2px solid #00e5ff; opacity: 0.9; }
+.scan__bracket { position: absolute; top: 0; transform: translateY(calc(var(--scan-y) - 22px)); width: 22px; height: 22px; border: 2px solid #00e5ff; opacity: 0.9; }
 .scan__bracket--l { left: 20px; border-right: none; border-bottom: none; }
 .scan__bracket--r { right: 20px; border-left: none; border-top: none; }
 .scan__readout {
   position: absolute;
   right: 50px;
-  top: calc(var(--scan-y) - 26px);
+  top: 0;
+  transform: translateY(calc(var(--scan-y) - 26px));
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 1px;
@@ -305,6 +316,7 @@
   html { scroll-behavior: auto; }
   .animate-card-in { animation: none; }
   .scan { display: none !important; }
+  [data-reveal] { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
   .hero-caret { animation: none; }
   .node__inner, .node__pill, .node__card { transition: none; }
 }

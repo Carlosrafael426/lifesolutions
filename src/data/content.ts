@@ -12,9 +12,9 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
-import financeMateImg from '../assets/img/project-financemate.jpg';
-import taskMateImg from '../assets/img/project-taskmate.jpg';
-import marciaImg from '../assets/img/project-marcia.jpg';
+import faustinaImg from '../assets/img/project-faustina.webp';
+import historiasImg from '../assets/img/project-historias.webp';
+import marciaImg from '../assets/img/project-marcia.webp';
 
 export interface NavItem {
   label: string;
@@ -31,24 +31,25 @@ export interface Project {
   title: string;
   subtitle: string;
   image: string;
-  href: string;
+  /** Descrição da imagem (leitores de tela e Google Imagens). */
+  alt: string;
+  /** Link do projeto no ar. Sem link, o card aparece sem seta e não é clicável. */
+  href?: string;
 }
 
 /* ---------------- CONTATO ----------------
- * Todo o site lê daqui (formulário e coluna de contato).
- * O e-mail e as redes Instagram/LinkedIn ainda são PLACEHOLDERS do layout.
+ * Todo o site lê daqui (seção de contato e dados estruturados para o Google).
+ * O e-mail ainda é um PLACEHOLDER: o domínio lifesolutions.com.br não existe ainda.
  */
 export const CONTACT = {
   email: 'contato@lifesolutions.com.br',
   /** Telefone e WhatsApp (o mesmo número). */
   phone: '(41) 98864-8412',
-  /** Número do WhatsApp só com dígitos (55 + DDD + número), usado no formulário e no link. */
+  /** Número do WhatsApp só com dígitos (55 + DDD + número), usado no botão do WhatsApp. */
   whatsapp: '5541988648412',
-  social: {
-    instagram: '#',
-    linkedin: '#',
-    github: 'https://github.com/Carlosrafael426',
-  },
+  /** Única rede do site. Vazio = o ícone aparece, mas ainda não leva a lugar nenhum.
+   * Quando o perfil existir, cole aqui o link completo (https://www.instagram.com/...). */
+  instagram: '',
 };
 
 /* ---------------- NAV ---------------- */
@@ -66,7 +67,7 @@ export const HERO = {
   title: 'Transformamos ideias em',
   highlight: 'soluções digitais.',
   lead:
-    'Na LifeSolutions, desenvolvemos sistemas, sites e plataformas que impulsionam o seu negócio. Tecnologia, performance e um time que realmente se importa com o seu resultado.',
+    'Na LifeSolutions, criamos sites, sistemas web, aplicativos e plataformas SaaS sob medida que impulsionam o seu negócio. Tecnologia, performance e um time que realmente se importa com o seu resultado.',
 };
 
 export interface HeroNode {
@@ -141,7 +142,7 @@ export const SOLUTIONS_INTRO = {
 export const SOLUTIONS: IconItem[] = [
   {
     title: 'Sistemas Personalizados',
-    desc: 'Sua ideia, do jeito que você precisa. Sistemas sob medida para otimizar seus processos.',
+    desc: 'Sua ideia, do jeito que você precisa. Sistemas web sob medida para organizar e automatizar a sua empresa.',
     icon: CodeXml,
   },
   {
@@ -151,12 +152,12 @@ export const SOLUTIONS: IconItem[] = [
   },
   {
     title: 'Sites e Landing Pages',
-    desc: 'Design moderno, alta performance e foco em conversão.',
+    desc: 'Sites profissionais com design moderno, alta performance, otimizados para o Google e com foco em conversão.',
     icon: Monitor,
   },
   {
     title: 'Automações e Integrações',
-    desc: 'Conecte seus sistemas e elimine tarefas manuais. Mais tempo para o que importa.',
+    desc: 'Conecte seus sistemas, automatize processos com IA e elimine tarefas manuais. Mais tempo para o que importa.',
     icon: Settings,
   },
   {
@@ -177,29 +178,31 @@ export const PROJECTS_INTRO = {
   title: ['Ideias reais.', 'Soluções que funcionam.'],
   text:
     'Cada projeto é único. Confira alguns dos trabalhos que já desenvolvemos e veja como ajudamos nossos clientes a alcançarem seus objetivos.',
-  allHref: 'https://github.com/Carlosrafael426?tab=repositories',
+  cta: 'Quero um projeto assim',
 };
 
-/* As imagens são recortes do layout; os links apontam para os repositórios
- * porque os deploys na Vercel (finance-mate-mauve, marciaporto) estão fora do ar. */
+/* As imagens dos projetos são montagens (notebook + celular) com prints dos sites no ar. */
 export const PROJECTS: Project[] = [
   {
-    title: 'Finance Mate',
-    subtitle: 'SaaS • Finanças Pessoais',
-    image: financeMateImg,
-    href: 'https://github.com/Carlosrafael426/FinanceMate',
+    title: 'Missão Santa Faustina',
+    subtitle: 'Site • Comunidade Católica',
+    image: faustinaImg,
+    alt: 'Site da Missão Santa Faustina, comunidade católica de Fazenda Rio Grande (PR), criado pela LifeSolutions',
+    href: 'https://santafaustinafrg.com.br/',
   },
   {
-    title: 'Task Mate',
-    subtitle: 'Organização e Produtividade',
-    image: taskMateImg,
-    href: 'https://github.com/Carlosrafael426/TaskMate',
+    title: 'Histórias para a Vida',
+    subtitle: 'Site de Livros Infantis',
+    image: historiasImg,
+    alt: 'Site Histórias para a Vida, de livros infantis da autora Izabel Devecchi, criado pela LifeSolutions',
+    href: 'https://historiasparavida.com.br/',
   },
   {
-    title: 'Marcia Porto Cakes',
-    subtitle: 'Site Institucional',
+    title: 'Márcia Porto Cakes',
+    subtitle: 'Site • Confeitaria',
     image: marciaImg,
-    href: 'https://github.com/Carlosrafael426/Marcia_porto',
+    alt: 'Site da Márcia Porto Cakes, confeitaria de bolos e doces artesanais com encomendas pelo WhatsApp, criado pela LifeSolutions',
+    href: 'https://marciaportocakes.com.br/',
   },
 ];
 
