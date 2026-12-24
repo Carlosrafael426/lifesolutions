@@ -39,10 +39,9 @@ export interface Project {
 
 /* ---------------- CONTATO ----------------
  * Todo o site lê daqui (seção de contato e dados estruturados para o Google).
- * O e-mail ainda é um PLACEHOLDER: o domínio lifesolutions.com.br não existe ainda.
+ * Sem e-mail no site: o contato é pelo WhatsApp e pelo telefone.
  */
 export const CONTACT = {
-  email: 'contato@lifesolutions.com.br',
   /** Telefone e WhatsApp (o mesmo número). */
   phone: '(41) 98864-8412',
   /** Número do WhatsApp só com dígitos (55 + DDD + número), usado no botão do WhatsApp. */

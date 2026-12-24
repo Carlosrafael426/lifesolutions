@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Mail } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { CONTACT, CONTACT_INTRO } from '../data/content';
 import { Kicker } from './Kicker';
 import { Reveal } from './Reveal';
@@ -54,12 +54,6 @@ export const Contact: React.FC = () => {
 
             <div className="my-5 h-px bg-white/10" />
 
-            <div className="flex items-center justify-center gap-3 text-[12px] text-text/90">
-              <Mail className="icon-glow h-[18px] w-[18px] shrink-0 text-cyan" strokeWidth={1.5} />
-              <a href={`mailto:${CONTACT.email}`} className="hover:text-cyan">
-                {CONTACT.email}
-              </a>
-            </div>
             <div className="mt-5 flex items-center justify-center text-text">
               {/* sem link ainda: o ícone fica, mas não leva a lugar nenhum (ver CONTACT.instagram) */}
               {CONTACT.instagram ? (

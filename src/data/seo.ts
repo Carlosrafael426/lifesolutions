@@ -53,7 +53,7 @@ export function structuredData() {
     description: SEO.description,
     slogan: 'Software • Ideias • Resultados',
     telephone: phoneIntl,
-    // sem e-mail por enquanto: o domínio dele ainda não existe (ver CONTACT.email)
+    // sem e-mail: o site não divulga e-mail (contato pelo WhatsApp e telefone)
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: phoneIntl,
