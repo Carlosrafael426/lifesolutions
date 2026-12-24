@@ -53,22 +53,30 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project: p }) => {
 export const Projects: React.FC = () => {
   const total = PROJECTS.length;
   const [start, setStart] = useState(0);
+  // o card novo entra pelo lado de onde vem: "próximo" pela direita, "anterior" pela esquerda
+  const [dir, setDir] = useState<'next' | 'prev'>('next');
   const touchX = useRef<number | null>(null);
 
-  const prev = () => setStart((s) => (s - 1 + total) % total);
-  const next = () => setStart((s) => (s + 1) % total);
+  const prev = () => {
+    setDir('prev');
+    setStart((s) => (s - 1 + total) % total);
+  };
+  const next = () => {
+    setDir('next');
+    setStart((s) => (s + 1) % total);
+  };
   const ordered = PROJECTS.map((_, k) => PROJECTS[(start + k) % total]);
 
   return (
     <section
       id="projetos"
       aria-labelledby="projetos-titulo"
-      className="relative"
+      className="relative overflow-x-clip"
       style={{ background: 'linear-gradient(180deg, rgba(9,28,38,0.82) 0%, rgba(3,21,29,0.7) 28%, rgba(1,10,17,0.62) 70%, rgba(1,10,16,0.66) 100%)' }}
     >
       <div className="glow-line" />
       <div className="container-ls grid grid-cols-1 gap-10 py-16 lg:grid-cols-[1fr_775px_49px] lg:items-end lg:gap-x-6 lg:gap-y-0 lg:pt-[38px] lg:pb-[42px]">
-        <Reveal className="lg:pb-px">
+        <Reveal from="left" className="lg:pb-px">
           <Kicker>{PROJECTS_INTRO.kicker}</Kicker>
           <h2 id="projetos-titulo" className="mt-2.5 text-[25px] font-medium leading-8">
             <span className="block text-[#d6fbfd]">{PROJECTS_INTRO.title[0]}</span>{' '}
@@ -95,7 +103,7 @@ export const Projects: React.FC = () => {
           }}
         >
           {ordered.map((p, k) => (
-            <li key={`${p.title}-${start}`} className={`animate-card-in ${slotClass(k)}`}>
+            <li key={`${p.title}-${start}`} className={`${dir === 'next' ? 'animate-card-in' : 'animate-card-in-prev'} ${slotClass(k)}`}>
               <ProjectCard project={p} />
             </li>
           ))}

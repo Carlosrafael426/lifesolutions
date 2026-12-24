@@ -39,9 +39,15 @@
   --font-sans: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
 
+  /* troca de card no carrossel: entra pela direita (próximo) ou pela esquerda (anterior) */
   --animate-card-in: card-in 0.45s ease-out both;
   @keyframes card-in {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  --animate-card-in-prev: card-in-prev 0.45s ease-out both;
+  @keyframes card-in-prev {
+    from { opacity: 0; transform: translateX(-24px); }
     to { opacity: 1; transform: none; }
   }
 }
@@ -314,7 +320,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-card-in { animation: none; }
+  .animate-card-in, .animate-card-in-prev { animation: none; }
   .scan { display: none !important; }
   [data-reveal] { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
   .hero-caret { animation: none; }

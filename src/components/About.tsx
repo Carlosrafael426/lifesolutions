@@ -32,7 +32,7 @@ export const About: React.FC = () => {
       />
 
       <div className="container-ls relative">
-        <Reveal className="pt-6 pb-16 lg:ml-[44.2%] lg:max-w-[450px] lg:pt-[33px] lg:pb-[25px]">
+        <Reveal from="right" className="pt-6 pb-16 lg:ml-[44.2%] lg:max-w-[450px] lg:pt-[33px] lg:pb-[25px]">
           <Kicker>{ABOUT.kicker}</Kicker>
           <h2 id="sobre-titulo" className="mt-2 text-[25px] font-semibold leading-tight">{ABOUT.title}</h2>
           {ABOUT.paragraphs.map((p, i) => (

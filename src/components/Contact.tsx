@@ -15,7 +15,7 @@ export const Contact: React.FC = () => {
       <img src={swirlContact} alt="" width={138} height={380} loading="lazy" decoding="async" className="deco absolute right-0 top-0 hidden h-full w-auto lg:block" />
 
       <div className="container-ls relative grid grid-cols-1 gap-10 py-16 lg:grid-cols-[1fr_340px] lg:items-center lg:gap-16 lg:py-14">
-        <Reveal>
+        <Reveal from="left">
           <Kicker>{c.kicker}</Kicker>
           <h2 id="contato-titulo" className="mt-3 text-[28px] font-semibold leading-[1.2] sm:text-[34px]">
             {c.title[0]} <span className="text-cyan">{c.title[1]}</span>
@@ -35,7 +35,7 @@ export const Contact: React.FC = () => {
           </ul>
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal from="right" delay={120}>
           <div className="glass-card rounded-[14px] p-6 text-center sm:p-7">
             <a
               href={whatsappUrl}
