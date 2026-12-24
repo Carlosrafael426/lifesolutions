@@ -16,15 +16,23 @@ const slotClass = (k: number) => SLOT_CLASS[k] ?? 'hidden';
 const ProjectCard: React.FC<{ project: Project }> = ({ project: p }) => {
   const body = (
     <>
-      <img
-        src={p.image}
-        alt={p.alt}
-        width={336}
-        height={208}
-        loading="lazy"
-        decoding="async"
-        className="aspect-[247/155] w-full object-cover"
-      />
+      <div className="relative">
+        <img
+          src={p.image}
+          alt={p.alt}
+          width={336}
+          height={208}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[247/155] w-full object-cover"
+        />
+        {p.status && (
+          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full border border-cyan/45 bg-[#03161c]/85 px-2.5 py-[5px] text-[9.5px] font-semibold uppercase leading-none tracking-[0.08em] text-cyan">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan" aria-hidden="true" />
+            {p.status}
+          </span>
+        )}
+      </div>
       <div className="flex items-end justify-between gap-3 px-[18px] pt-[15px] pb-[19px]">
         <div>
           <h3 className="text-[13.5px] font-semibold text-text">{p.title}</h3>

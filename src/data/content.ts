@@ -12,6 +12,7 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
+import barbeariaImg from '../assets/img/project-barbearia.webp';
 import faustinaImg from '../assets/img/project-faustina.webp';
 import historiasImg from '../assets/img/project-historias.webp';
 import marciaImg from '../assets/img/project-marcia.webp';
@@ -35,6 +36,8 @@ export interface Project {
   alt: string;
   /** Link do projeto no ar. Sem link, o card aparece sem seta e não é clicável. */
   href?: string;
+  /** Selo sobre a imagem, por exemplo "Em desenvolvimento". Sem ele, não aparece selo. */
+  status?: string;
 }
 
 /* ---------------- CONTATO ----------------
@@ -180,8 +183,17 @@ export const PROJECTS_INTRO = {
   cta: 'Quero um projeto assim',
 };
 
-/* As imagens dos projetos são montagens (notebook + celular) com prints dos sites no ar. */
+/* As imagens dos projetos são montagens (notebook + celular) com prints dos sites no ar; a da
+ * Barbearia AMB usa telas do sistema com dados de demonstração. O sistema ainda está em
+ * desenvolvimento: fica sem link, a pedido do Carlos, só com o selo e as imagens. */
 export const PROJECTS: Project[] = [
+  {
+    title: 'Barbearia AMB',
+    subtitle: 'Sistema de Gestão para Barbearia',
+    image: barbeariaImg,
+    alt: 'Telas do sistema de gestão da Barbearia AMB, com a agenda do painel administrativo e a área do barbeiro no celular, desenvolvido pela LifeSolutions',
+    status: 'Em desenvolvimento',
+  },
   {
     title: 'Missão Santa Faustina',
     subtitle: 'Site • Comunidade Católica',
