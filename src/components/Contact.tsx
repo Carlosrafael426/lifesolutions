@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check } from 'lucide-react';
-import { CONTACT, CONTACT_INTRO } from '../data/content';
+import { CONTACT, CONTACT_INTRO, whatsappUrl } from '../data/content';
 import { Kicker } from './Kicker';
 import { Reveal } from './Reveal';
 import { InstagramIcon, WhatsappIcon } from './SocialIcons';
@@ -8,7 +8,6 @@ import swirlContact from '../assets/img/swirl-contact.webp';
 
 export const Contact: React.FC = () => {
   const c = CONTACT_INTRO;
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(c.message)}`;
 
   return (
     <section id="contato" aria-labelledby="contato-titulo" className="relative overflow-hidden border-t border-[#0f252d] bg-[#000f16]/75">
@@ -38,12 +37,12 @@ export const Contact: React.FC = () => {
         <Reveal from="right" delay={120}>
           <div className="glass-card rounded-[14px] p-6 text-center sm:p-7">
             <a
-              href={whatsappUrl}
+              href={whatsappUrl(c.message)}
               target="_blank"
               rel="noopener"
               className="btn-gradient inline-flex h-[52px] w-full items-center justify-center gap-3 rounded-full px-6 text-[14px] font-semibold transition-all hover:-translate-y-0.5"
             >
-              <WhatsappIcon className="h-5 w-5 shrink-0" />
+              <WhatsappIcon className="h-7 w-7 shrink-0" />
               {c.cta}
             </a>
             <p className="mt-3 text-[11.5px] text-text-2">
@@ -61,7 +60,7 @@ export const Contact: React.FC = () => {
                   href={CONTACT.instagram}
                   target="_blank"
                   rel="noopener"
-                  aria-label="Instagram da LifeSolutions"
+                  aria-label="Instagram da LifeSolutionsTech"
                   className="hover:text-cyan"
                 >
                   <InstagramIcon className="h-[22px] w-[22px]" />

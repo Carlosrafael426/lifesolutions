@@ -2,6 +2,22 @@ import React from 'react';
 import { NAV_LINKS } from '../data/content';
 import { Logo } from './Logo';
 
+/** O HTML é gerado no build, com o ano daquele dia. O React não corrige sozinho um texto diferente
+ * na hidratação (só cala o alerta), então o ano certo é gravado quando a página abre. */
+const CurrentYear: React.FC = () => {
+  const year = String(new Date().getFullYear());
+  return (
+    <span
+      suppressHydrationWarning
+      ref={(el) => {
+        if (el) el.textContent = year;
+      }}
+    >
+      {year}
+    </span>
+  );
+};
+
 export const Footer: React.FC = () => {
   return (
     <footer className="relative bg-[#01070d]/90">
@@ -22,9 +38,8 @@ export const Footer: React.FC = () => {
         </nav>
 
         <div className="flex items-center gap-4 lg:ml-auto min-[1440px]:-mr-5">
-          {/* o HTML é gerado no build: na virada do ano o navegador corrige o número sem alerta */}
-          <p className="text-[10px] text-text-2" suppressHydrationWarning>
-            © {new Date().getFullYear()} LifeSolutions. Todos os direitos reservados.
+          <p className="text-[10px] text-text-2">
+            © <CurrentYear /> LifeSolutionsTech. Todos os direitos reservados.
           </p>
           <span className="hidden h-px w-[30px] bg-cyan lg:block" />
         </div>

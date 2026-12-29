@@ -1,9 +1,9 @@
-# LifeSolutions — site institucional
+# LifeSolutionsTech — site institucional
 
-Site da **LifeSolutions**, empresa de desenvolvimento de software: sistemas personalizados,
+Site da **LifeSolutionsTech**, empresa de desenvolvimento de software: sistemas personalizados,
 plataformas SaaS, sites e landing pages, automações, aplicativos e hospedagem.
 
-Página única, só front-end (não há back-end aqui), **pré-renderizada no build** para o Google ler o
+Duas páginas (a inicial e a de [Produtos](#página-de-produtos)), só front-end (não há back-end aqui), **pré-renderizadas no build** para o Google ler o
 conteúdo inteiro (ver [SEO](#seo)). O visual segue o layout aprovado (tema escuro, ciano, metais cromados).
 
 ## Stack
@@ -24,12 +24,13 @@ Início (hero + barra de diferenciais) · Soluções · Projetos em destaque (ca
 | --- | --- |
 | Todos os textos, serviços, projetos e números | [`src/data/content.ts`](src/data/content.ts) |
 | **Contatos (telefone, WhatsApp, Instagram)** | objeto `CONTACT` em `src/data/content.ts` — telefone/WhatsApp reais; o site não mostra e-mail; **`instagram` fica vazio até o perfil existir** (o ícone aparece, sem link) |
+| Textos da página de Produtos | [`src/data/products.ts`](src/data/products.ts) |
 | Título, descrição no Google, cartão de compartilhamento, dados estruturados | [`src/data/seo.ts`](src/data/seo.ts) |
 | Endereço oficial do site (canonical, sitemap) | `VITE_SITE_URL` em [`.env`](.env) |
 | Cores e estilos compartilhados | `:root` em [`src/index.css`](src/index.css) |
 | Imagens | [`src/assets/img/`](src/assets/img/) |
 
-As imagens (metais, foto do escritório e logo) foram recortadas
+As imagens (metais e foto do escritório) foram recortadas
 do próprio layout, que tem só 1024px de largura. Para ficarem nítidas em telas grandes,
 basta substituir os arquivos por versões em alta resolução **com o mesmo nome**.
 
@@ -37,6 +38,17 @@ As imagens dos projetos (`project-*.webp`) são montagens de notebook e celular 
 dos sites no ar, em 672×416 (o dobro do tamanho do card, para ficarem nítidas em telas retina). Para um projeto novo,
 use uma imagem nessa proporção (cerca de 1,6:1) e cadastre-o em `PROJECTS`, no `content.ts`.
 Card com `href` vira link para o site; sem `href`, fica sem link e sem a seta.
+
+### Página de Produtos
+
+Fica em `/produtos/` ([`produtos/index.html`](produtos/index.html), [`src/ProductsPage.tsx`](src/ProductsPage.tsx)).
+A lista fica fixa e o conteúdo troca na própria página; cada produto tem link direto, por exemplo
+`/produtos/#crm-de-vendas`. Para criar ou mudar um produto, edite `PRODUCTS` em `src/data/products.ts`.
+
+- A página usa `<base href="../">`: todos os caminhos saem da raiz do site, iguais aos da inicial.
+- Imagens em `src/assets/img/products/`, 1200×720. São telas dos projetos com marcas e nomes trocados e
+  números de exemplo. Não há nome de cliente nesta página (decisão do Carlos).
+- Fotos de fundo, do StockSnap, em domínio público (CC0): bot (https://stocksnap.io/photo/girl-texting-X4ZDHRVEGL) e SaaS (https://stocksnap.io/photo/laptop-working-DOLNAISHLZ).
 
 ### Rede neural de fundo
 
@@ -70,8 +82,8 @@ A seção de contato não tem formulário: o botão abre o WhatsApp com a mensag
   entram no bloco `<!--app-head-->` do `index.html`.
 - **`sitemap.xml` e `robots.txt`** são gerados no build com o endereço de `VITE_SITE_URL`.
 - **`public/`:** `og-image.jpg` (cartão 1200×630 do WhatsApp/Instagram/Facebook), favicon quadrado,
-  `apple-touch-icon.png`, `icon-192/512.png` e `site.webmanifest`. Os ícones foram ampliados do logo de
-  96 px: com um logo em alta, gere-os de novo com o mesmo nome.
+  `apple-touch-icon.png`, `icon-192/512.png` e `site.webmanifest`. Os ícones e o cartão vêm do
+  logo em alta (2048 px).
 - **Varredura de abertura:** quem decide se ela roda é o script no `<head>` do `index.html` (antes da
   primeira pintura, para o HTML pré-renderizado não piscar). Robôs de busca e "reduzir movimento" não a veem.
   O movimento é feito com `transform` (não conta como layout pulando, o CLS do Google).
@@ -110,4 +122,4 @@ Em outro host, defina `VITE_SITE_URL` no ambiente do build (ou no `.env`).
 
 ---
 
-© LifeSolutions
+© LifeSolutionsTech

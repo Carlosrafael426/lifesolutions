@@ -22,12 +22,14 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-const SECTION_IDS = NAV_LINKS.map((l) => l.href.slice(1));
+const SECTION_IDS = NAV_LINKS.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1));
 
-export const Navbar: React.FC = () => {
+/** `current`: link da página aberta, quando não é a inicial (lá quem decide é a seção na tela). */
+export const Navbar: React.FC<{ current?: string }> = ({ current }) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const active = useActiveSection(SECTION_IDS);
+  const section = useActiveSection(SECTION_IDS);
+  const active = current ?? `#${section}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -49,14 +51,14 @@ export const Navbar: React.FC = () => {
       <nav aria-label="Principal" className="container-ls flex h-20 items-center lg:h-24">
         <Logo />
 
-        <ul className="ml-12 hidden items-center gap-7 lg:flex xl:ml-32 xl:gap-10">
+        <ul className="ml-10 hidden items-center gap-6 lg:flex xl:ml-16 xl:gap-8">
           {NAV_LINKS.map((l) => {
-            const isActive = active === l.href.slice(1);
+            const isActive = active === l.href;
             return (
               <li key={l.href}>
                 <a
                   href={l.href}
-                  aria-current={isActive ? 'location' : undefined}
+                  aria-current={isActive ? (current ? 'page' : 'location') : undefined}
                   className={`text-[13.5px] font-medium transition-colors ${
                     isActive ? 'text-cyan' : 'text-text hover:text-cyan'
                   }`}
@@ -70,7 +72,7 @@ export const Navbar: React.FC = () => {
 
         <a
           href="#contato"
-          className="btn-outline ml-auto hidden h-[42px] w-[185px] items-center justify-center gap-2.5 rounded-full text-[12px] font-semibold transition-colors sm:inline-flex"
+          className="btn-outline ml-auto hidden h-[42px] w-[185px] items-center justify-center gap-2.5 rounded-full text-[12px] font-semibold transition-colors sm:inline-flex lg:hidden xl:inline-flex"
         >
           Vamos conversar
           <ArrowRight className="h-3.5 w-3.5" />
@@ -95,7 +97,7 @@ export const Navbar: React.FC = () => {
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className={`block py-3 text-[15px] ${active === l.href.slice(1) ? 'text-cyan' : 'text-text'}`}
+                  className={`block py-3 text-[15px] ${active === l.href ? 'text-cyan' : 'text-text'}`}
                 >
                   {l.label}
                 </a>

@@ -13,6 +13,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const SLOT_CLASS = ['', 'hidden sm:block', 'hidden lg:block'];
 const slotClass = (k: number) => SLOT_CLASS[k] ?? 'hidden';
 
+/* Uma seta de cada lado dos cards. No celular elas ficam por cima das bordas da imagem,
+ * para o card não encolher. */
+const ARROW_CLASS =
+  'absolute top-[37%] z-10 grid h-11 w-11 shrink-0 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-cyan/40 bg-[#0c171d] text-cyan transition-colors hover:bg-[#10222a] sm:static sm:h-[49px] sm:w-[49px] sm:translate-y-0';
+
 const ProjectCard: React.FC<{ project: Project }> = ({ project: p }) => {
   const body = (
     <>
@@ -83,8 +88,8 @@ export const Projects: React.FC = () => {
       style={{ background: 'linear-gradient(180deg, rgba(9,28,38,0.82) 0%, rgba(3,21,29,0.7) 28%, rgba(1,10,17,0.62) 70%, rgba(1,10,16,0.66) 100%)' }}
     >
       <div className="glow-line" />
-      <div className="container-ls grid grid-cols-1 gap-10 py-16 lg:grid-cols-[1fr_775px_49px] lg:items-end lg:gap-x-6 lg:gap-y-0 lg:pt-[38px] lg:pb-[42px]">
-        <Reveal from="left" className="lg:pb-px">
+      <div className="container-ls grid grid-cols-1 gap-10 py-16 lg:pt-[38px] lg:pb-[42px] xl:grid-cols-[minmax(0,1fr)_905px] xl:items-center xl:gap-x-6">
+        <Reveal from="left">
           <Kicker>{PROJECTS_INTRO.kicker}</Kicker>
           <h2 id="projetos-titulo" className="mt-2.5 text-[25px] font-medium leading-8">
             <span className="block text-[#d6fbfd]">{PROJECTS_INTRO.title[0]}</span>{' '}
@@ -98,47 +103,37 @@ export const Projects: React.FC = () => {
           </div>
         </Reveal>
 
-        <ul
-          className="grid grid-cols-1 gap-[17px] sm:grid-cols-2 lg:grid-cols-3"
-          aria-live="polite"
-          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (touchX.current === null) return;
-            const dx = e.changedTouches[0].clientX - touchX.current;
-            if (dx > 40) prev();
-            else if (dx < -40) next();
-            touchX.current = null;
-          }}
-        >
-          {ordered.map((p, k) => (
-            <li key={`${p.title}-${start}`} className={`${dir === 'next' ? 'animate-card-in' : 'animate-card-in-prev'} ${slotClass(k)}`}>
-              <ProjectCard project={p} />
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-3 lg:mb-auto lg:mt-[13px] lg:flex-col lg:gap-[9px]">
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Projeto anterior"
-            className="grid h-[49px] w-[49px] place-items-center rounded-full bg-[#0c171d] text-text-2/80 transition-colors hover:text-cyan"
-          >
-            <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Próximo projeto"
-            className="grid h-[49px] w-[49px] place-items-center rounded-full bg-[#0c171d] text-cyan transition-colors hover:bg-[#10222a]"
-          >
-            <ArrowRight className="icon-glow h-[18px] w-[18px]" strokeWidth={1.8} />
-          </button>
-          <p className="ml-2 text-[11px] lg:ml-0 lg:mt-[9px]">
+        <div>
+          <div className="relative flex items-center gap-4">
+            <button type="button" onClick={prev} aria-label="Projeto anterior" className={`${ARROW_CLASS} -left-3`}>
+              <ArrowLeft className="icon-glow h-5 w-5" strokeWidth={1.8} />
+            </button>
+            <ul
+              className="grid min-w-0 flex-1 grid-cols-1 gap-[17px] sm:grid-cols-2 lg:grid-cols-3"
+              aria-live="polite"
+              onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+              onTouchEnd={(e) => {
+                if (touchX.current === null) return;
+                const dx = e.changedTouches[0].clientX - touchX.current;
+                if (dx > 40) prev();
+                else if (dx < -40) next();
+                touchX.current = null;
+              }}
+            >
+              {ordered.map((p, k) => (
+                <li key={`${p.title}-${start}`} className={`${dir === 'next' ? 'animate-card-in' : 'animate-card-in-prev'} ${slotClass(k)}`}>
+                  <ProjectCard project={p} />
+                </li>
+              ))}
+            </ul>
+            <button type="button" onClick={next} aria-label="Próximo projeto" className={`${ARROW_CLASS} -right-3`}>
+              <ArrowRight className="icon-glow h-5 w-5" strokeWidth={1.8} />
+            </button>
+          </div>
+          <p className="mt-4 text-center text-[11px]">
             <span className="font-semibold text-text">{pad(start + 1)}</span>
             <span className="text-muted"> / {pad(total)}</span>
           </p>
-          <span className="hidden h-px w-[49px] bg-white/10 lg:mt-2 lg:block" />
         </div>
       </div>
       <div className="glow-line" />

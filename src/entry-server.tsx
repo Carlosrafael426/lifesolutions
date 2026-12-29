@@ -5,13 +5,15 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { App } from './App';
+import { ProductsPage } from './ProductsPage';
+import type { PageKey } from './data/seo';
 
-export { SITE_URL, headTags } from './data/seo';
+export { PAGES, SITE_URL, headTags } from './data/seo';
 
-export function render(): string {
+export function render(page: PageKey): string {
   return renderToString(
     <StrictMode>
-      <App />
+      {page === 'products' ? <ProductsPage /> : <App />}
     </StrictMode>,
   );
 }

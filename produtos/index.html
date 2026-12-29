@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Tudo nesta página é relativo à raiz do site: os mesmos links do menu ("#contato",
+         "./produtos/") e as mesmas imagens funcionam aqui e na inicial, inclusive em subpasta. -->
+    <base href="../" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--app-head-->
+    <!-- No build, este bloco vira título, descrição etc. (src/data/seo.ts, via scripts/prerender.mjs). -->
+    <title>Produtos | LifeSolutionsTech</title>
+    <!--/app-head-->
+    <meta name="theme-color" content="#01070d" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/products-main.tsx"></script>
+  </body>
+</html>

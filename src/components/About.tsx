@@ -16,7 +16,7 @@ export const About: React.FC = () => {
         height={494}
         loading="lazy"
         decoding="async"
-        alt="Escritório da LifeSolutions com monitores e as palavras Ideias, Código, Soluções e Life Solutions na parede"
+        alt="Escritório da LifeSolutionsTech com monitores e as palavras Ideias, Código, Soluções e Life Solutions na parede"
         className="fade-bottom aspect-[440/247] w-full object-cover lg:fade-right lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:h-full lg:w-[42.6%]"
       />
       {/* abaixo de 1440px o anel desliza para fora da tela, para não cobrir o texto */}

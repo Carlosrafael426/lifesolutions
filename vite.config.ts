@@ -15,9 +15,14 @@ export default defineConfig({
     // Imagens importadas no código viram './assets/...' tanto no navegador quanto no HTML
     // pré-renderizado (scripts/prerender.mjs). Sem isto o build do servidor gera '/assets/...'
     // (quebra em subpasta) e o do navegador uma URL absoluta: o HTML e a hidratação divergem.
-    // Vale porque o site é uma página só, na raiz do endereço publicado.
+    // Vale para as subpáginas também, porque elas têm <base href="../"> (ver produtos/index.html).
     renderBuiltUrl(filename, { hostType }) {
       if (hostType === 'js') return `./${filename}`
+    },
+  },
+  build: {
+    rolldownOptions: {
+      input: { index: 'index.html', produtos: 'produtos/index.html' },
     },
   },
   server: {

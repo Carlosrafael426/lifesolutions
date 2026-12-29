@@ -308,6 +308,12 @@
 /* o texto vem de uma variável CSS atualizada no rAF: não mexe no DOM a cada quadro */
 .scan__readout::after { content: 'ANALISANDO_ ' counter(scanpct) '%'; counter-reset: scanpct var(--scan-pct); }
 
+/* lista de produtos: no celular é uma barra que desliza para o lado, presa embaixo do menu */
+@media (max-width: 1023px) {
+  .products-tabs { background: rgba(1, 7, 13, 0.95); scrollbar-width: none; }
+  .products-tabs::-webkit-scrollbar { display: none; }
+}
+
 /* foto do Sobre: dissolve a borda de baixo (celular) ou a direita (desktop) */
 @utility fade-bottom {
   -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
