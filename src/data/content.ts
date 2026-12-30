@@ -49,9 +49,8 @@ export const CONTACT = {
   phone: '(41) 98864-8412',
   /** Número do WhatsApp só com dígitos (55 + DDD + número), usado no botão do WhatsApp. */
   whatsapp: '5541988648412',
-  /** Única rede do site. Vazio = o ícone aparece, mas ainda não leva a lugar nenhum.
-   * Quando o perfil existir, cole aqui o link completo (https://www.instagram.com/...). */
-  instagram: '',
+  /** Única rede do site. Link completo do perfil; vazio = o ícone aparece sem link. */
+  instagram: 'https://www.instagram.com/lifesolutionstech.br/',
 };
 
 /** Link do WhatsApp com a mensagem já escrita. */

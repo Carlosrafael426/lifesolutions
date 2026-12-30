@@ -54,7 +54,7 @@ export const Contact: React.FC = () => {
             <div className="my-5 h-px bg-white/10" />
 
             <div className="mt-5 flex items-center justify-center text-text">
-              {/* sem link ainda: o ícone fica, mas não leva a lugar nenhum (ver CONTACT.instagram) */}
+              {/* se CONTACT.instagram estiver vazio, o ícone aparece sem link */}
               {CONTACT.instagram ? (
                 <a
                   href={CONTACT.instagram}

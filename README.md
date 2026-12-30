@@ -23,7 +23,7 @@ Início (hero + barra de diferenciais) · Soluções · Projetos em destaque (ca
 | O quê | Onde |
 | --- | --- |
 | Todos os textos, serviços, projetos e números | [`src/data/content.ts`](src/data/content.ts) |
-| **Contatos (telefone, WhatsApp, Instagram)** | objeto `CONTACT` em `src/data/content.ts` — telefone/WhatsApp reais; o site não mostra e-mail; **`instagram` fica vazio até o perfil existir** (o ícone aparece, sem link) |
+| **Contatos (telefone, WhatsApp, Instagram)** | objeto `CONTACT` em `src/data/content.ts` — telefone/WhatsApp reais; o site não mostra e-mail; `instagram` é o link completo do perfil (vazio = o ícone aparece sem link) |
 | Textos da página de Produtos | [`src/data/products.ts`](src/data/products.ts) |
 | Título, descrição no Google, cartão de compartilhamento, dados estruturados | [`src/data/seo.ts`](src/data/seo.ts) |
 | Endereço oficial do site (canonical, sitemap) | `VITE_SITE_URL` em [`.env`](.env) |
