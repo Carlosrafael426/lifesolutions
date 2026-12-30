@@ -8,7 +8,7 @@ import { PRODUCTS } from './products';
 
 /** Endereço público do site, sem barra no fim. Vem de VITE_SITE_URL (.env); no GitHub Pages o
  * workflow de deploy passa o endereço real. Canonical, sitemap e cartões dependem dele. */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://lifesolutions.com.br').replace(/\/+$/, '');
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://lifesolutionstech.com.br').replace(/\/+$/, '');
 
 const HOME = `${SITE_URL}/`;
 const abs = (path: string) => `${SITE_URL}/${path.replace(/^\.?\//, '')}`;
